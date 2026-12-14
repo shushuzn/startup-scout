@@ -6,7 +6,7 @@
 import os, re, sys, glob, datetime
 
 EV = "docs/证据"
-PLAN = "docs/方案/已定-办公桌脚凳.md"
+PLAN = "docs/方案/待选-eBay停产窗户配件.md"  # 2026-12-14 脚凳那份按本人否决作废后改指这条
 REQ = {"buyer": ["who", "moment", "now", "paid", "paid_kind", "url", "fetched", "tier", "quote"],
        "channel": ["url", "fetched", "tier", "quote", "payout_verified"]}
 PAID_OK = {"receipt", "review", "order", "invoice", "forum-post", "marketplace-listing"}
