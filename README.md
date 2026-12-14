@@ -4,6 +4,16 @@
 
 **这份只写目录，不写进展。** 进展一律去下面两处看，本文件不随一轮轮改动。
 
+## 已部署
+
+给客户看的落地页：[英文版](https://shushuzn.github.io/startup-scout/) ｜ [中文版](https://shushuzn.github.io/startup-scout/zh.html)
+
+| 扫码开英文页 | 扫码开中文页 |
+|---|---|
+| ![英文页二维码](site/qr-en.png) | ![中文页二维码](site/qr-zh.png) |
+
+页面文件在 `site/`，发布走 `gh-pages` 分支，二维码图片同样存在 `site/` 里，不依赖外部服务。
+
 ## 目录
 
 | 路径 | 是什么 | 什么时候该动它 |
