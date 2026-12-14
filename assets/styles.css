@@ -368,3 +368,40 @@ section[id]{scroll-margin-top:84px}
   .page-head{padding:36px 0 26px}
   .page-head h1{margin-bottom:14px}
 }
+
+/* ---------- 首页试算块 ---------- */
+.form{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:0 0 30px}
+.field{display:flex;flex-direction:column;gap:7px}
+.field label{font-size:12px;font-weight:600;letter-spacing:.06em;color:var(--ink2)}
+.field input{
+  font:16px/1.4 var(--sans);color:var(--ink);background:#fff;
+  padding:11px 14px;min-height:48px;border:1px solid var(--line2);border-radius:10px;
+  font-variant-numeric:tabular-nums;transition:border-color .16s,box-shadow .16s
+}
+.field input:hover{border-color:var(--ink3)}
+.field input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.field input::placeholder{color:var(--ink3)}
+.field.opt label{color:var(--ink3);font-weight:500}
+.verdict{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:26px 0 0}
+.verdict .pill.ok{background:#e9f2ec;color:var(--good);border-color:#cbe1d4}
+.verdict .pill{flex:none;font-size:13px;padding:7px 14px}
+.verdict .why{margin:0;font-size:16px;color:var(--ink2);line-height:1.78;max-width:52ch}
+.rk-cta{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:26px 0 0}
+button.btn{font:inherit;cursor:pointer;min-height:48px}
+button.btn:disabled{opacity:.6;cursor:default}
+button.btn:disabled:hover{transform:none}
+.tip{font-size:13.5px;color:var(--ink3);line-height:1.7;max-width:56ch}
+.model-wrap{margin:20px 0 0;font-size:15.5px;line-height:1.8;color:var(--ink)}
+.model-wrap:empty{display:none}
+.model-wrap .who{font-family:var(--serif);font-style:italic;color:var(--accent);margin-right:4px}
+.model-wrap .who::after{content:"—";margin-left:8px;color:var(--line2)}
+.model-wrap .tip{display:block;margin-top:8px}
+.model-wrap.busy{color:var(--ink3)}
+@media(max-width:900px){.form{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){
+  .form{grid-template-columns:1fr;gap:13px}
+  .verdict{gap:10px}
+  .verdict .why{font-size:15.5px}
+  .rk-cta{gap:12px}
+  .rk-cta .btn{flex:1 1 100%;justify-content:center}
+}
