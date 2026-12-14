@@ -27,7 +27,7 @@
   <div class="wrap">
     <div class="kicker">数在前，钱在后</div>
     <h1>把一个方向拆开，拆到<em>数字归你核</em></h1>
-    <p class="sub">这行话常见的样子，是一张收款截图加一种气氛。我们反着来：费率表从平台自己的页面逐条抄，同类商品看它此刻真卖多少，进口规则读今年改过的那一版，运价卡连计费重一起记下。买第一件货之前，先把亏到哪一步就停的数字写下来——算完还站得住的那点把握，才配叫成算。</p>
+    <p class="sub">一张收款截图，加一种气氛——这行话通常就这么卖。我们拆别的：费率表从平台自己的页面逐条抄，同类商品看它此刻真卖多少，进口规则读今年改过的那一版，运价卡连计费重一起记。买第一件货之前，先把亏到哪一步就停的数字写下来。剩下的，才叫成算。</p>
     <div class="cta">
       <a class="btn" href="zh-sample.html">先看一份样本</a>
       <a class="btn ghost" href="zh-pricing.html">看价格</a>
@@ -45,18 +45,17 @@
 <section class="pad on-card" id="reckon">
   <div class="wrap">
     <div class="tag">试算</div>
-    <h2 class="h2">六个数，看这一单剩多少。</h2>
-    <p class="lead">算式摊开在这里，不藏：平台抽成按售价的 12.7% 再加每单固定费 0.40 美元，也就是按 6.7227 折出的 2.69 元；其余五项由你填。五条判定线写在输入框下面，你改不动判法。结论由页面自己算，模型只在你点一下之后补一句。</p>
+    <h2 class="h2">六个格子，一单剩多少。</h2>
+    <p class="lead">按你自己那一单填。抽成另算：售价的 12.7%，加每单 0.40 美元。判定不商量——剩下要为正，三处越线即停，毛利率不到 15% 只算勉强；15% 这条是本页划的，不是查来的行情。</p>
     <form class="form" autocomplete="off">
-      <div class="field"><label for="rk-p">售价（元）</label><input id="rk-p" inputmode="decimal" value="168"></div>
-      <div class="field"><label for="rk-g">货 + 包装（元）</label><input id="rk-g" inputmode="decimal" value="25"></div>
-      <div class="field"><label for="rk-s">运费 + 关税 + 报关（元）</label><input id="rk-s" inputmode="decimal" value="75"></div>
-      <div class="field"><label for="rk-m">推广 + 月租摊到每单（元）</label><input id="rk-m" inputmode="decimal" value="6"></div>
-      <div class="field"><label for="rk-r">退货摊到每单（元）</label><input id="rk-r" inputmode="decimal" value="13"></div>
+      <div class="field"><label for="rk-p">一单卖多少（元）</label><input id="rk-p" inputmode="decimal" value="168"></div>
+      <div class="field"><label for="rk-g">货加包装（元）</label><input id="rk-g" inputmode="decimal" value="25"></div>
+      <div class="field"><label for="rk-s">运费、关税、报关（元）</label><input id="rk-s" inputmode="decimal" value="75"></div>
+      <div class="field"><label for="rk-m">推广与月租，摊到每单（元）</label><input id="rk-m" inputmode="decimal" value="6"></div>
+      <div class="field"><label for="rk-r">退货，摊到每单（元）</label><input id="rk-r" inputmode="decimal" value="13"></div>
       <div class="field"><label for="rk-rr">退货率（%）</label><input id="rk-rr" inputmode="decimal" value="8"></div>
-      <div class="field opt"><label for="rk-dom">美国境内那一程（元，选填）</label><input id="rk-dom" inputmode="decimal" placeholder="不填，这条就不判"></div>
+      <div class="field opt"><label for="rk-dom">美国境内那一程（元，可不填）</label><input id="rk-dom" inputmode="decimal" placeholder="不填，这条就不判"></div>
     </form>
-    <p class="tip">判定只用五条线：剩下要大于零；运费加关税加报关不超 90 元；美国境内那一程不超 46 元；退货率不超 10%；毛利率要到 15% 以上。最后这条是本页自设的门槛，不是查来的行情；前四条沿用站上那份样本。</p>
     <div id="rk-out"></div>
     <noscript><p class="cap">这一屏要开着 JavaScript 才能现场算。不想开也有得看：样本那一页是静态的，同一套算式一行一行写在那里。</p></noscript>
   </div>
@@ -66,7 +65,7 @@
   <div class="wrap">
     <div class="tag">你能拿到什么</div>
     <h2 class="h2">四个问题，一个方向一页纸。</h2>
-    <p class="lead">写成你十分钟能读完、然后决定掏不掏钱的样子。公开页面上查不到的数，标"未核实"，不会当成真的用。</p>
+    <p class="lead">十分钟读完，就该能决定掏不掏钱。查不到的数标"未核实"，不编。</p>
     <div class="cards">
       <div class="card"><div class="ic">第一问</div><div class="ti">要垫多少钱</div><div class="de">货款、订阅、样品各压多少，压多久，卖不掉时能不能退得回去。</div></div>
       <div class="card"><div class="ic">第二问</div><div class="ti">到手多少、哪天到</div><div class="de">从标价一路扣到实际到账：平台抽成、支付费、提现路径、换汇损耗、到账那一天。</div></div>
@@ -82,8 +81,8 @@
 <div class="band">
   <div class="wrap">
     <div>
-      <h3>先看样本，再决定要不要花钱订简报。</h3>
-      <p>每个数都标着出处和查它的日期。先核我们，再决定要不要花钱。</p>
+      <h3>样本站不站得住，你自己翻一遍。</h3>
+      <p>每个数都标着出处和查它的日期。查完，再谈钱。</p>
     </div>
     <a class="btn" href="zh-sample.html">看样本</a>
   </div>
