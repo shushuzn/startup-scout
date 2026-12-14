@@ -107,6 +107,27 @@ h1 em{font-style:normal;color:var(--mint)}
 .proof .n{font-size:26px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin-bottom:6px}
 .proof .l{font-size:13.5px;color:#a9c0b5;line-height:1.65;max-width:26ch}
 
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:start}
+.ticket{background:#faf8f1;color:var(--ink);border:1px solid #082b1f;box-shadow:10px 10px 0 #06251a;padding:18px 20px 16px;max-width:400px;justify-self:end;width:100%}
+.ticket .th{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:12px;border-bottom:1px solid var(--ink)}
+.ticket .tk{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3)}
+.ticket .tpill{font-size:11px;font-weight:700;padding:3px 7px;background:#f6e8c9;color:#6b4a05;border:1px solid #dcc48f;white-space:nowrap}
+.ticket .tr{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px;color:var(--ink2)}
+.ticket .tr .tv{font-weight:600;font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap}
+.ticket .tr .tv.neg{color:var(--red)}
+.ticket .tot{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding-top:12px;font-weight:800;font-size:16px}
+.ticket .tot .tv{font-variant-numeric:tabular-nums;color:var(--good);white-space:nowrap}
+.ticket .tot .usd{font-size:12px;font-weight:600;color:var(--ink3);margin-left:4px}
+.ticket .tf{margin-top:12px;font-size:12.5px;line-height:1.55;color:var(--ink3)}
+@media(max-width:980px){
+  .hero-grid{grid-template-columns:1fr;gap:34px}
+  .ticket{justify-self:start;max-width:460px}
+}
+@media(max-width:620px){
+  .ticket{padding:16px;box-shadow:6px 6px 0 #06251a}
+  .ticket .tr{font-size:13.5px;padding:8px 0}
+}
+
 /* ---------- sections ---------- */
 section.pad{padding:70px 0}
 section.pad.on-card{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -267,6 +288,7 @@ section[id]{scroll-margin-top:84px}
   .hero .sub{font-size:15.5px;line-height:1.75;margin-bottom:26px}
   .cta{gap:10px}
   .cta .btn{flex:1 1 100%;text-align:center;padding:14px 18px;min-height:50px}
+  .cta .btn.ghost{flex:1 1 44%}
   .cta .note{max-width:none}
   .proof{gap:20px;margin-top:36px;padding-top:22px}
   .proof > div{flex:1 1 100%}
