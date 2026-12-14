@@ -1,0 +1,93 @@
+#!/usr/bin/env python3
+"""项目唯一裁判：证据不足就不许进入下一阶段。
+用法: python3 scripts/check.py   （在仓库根目录运行）
+退出码: 0=当前阶段判据通过, 1=未通过。禁止手工绕过。
+"""
+import os, re, sys, glob, datetime
+
+EV = "docs/evidence"
+PLAN = "docs/01-创业方案.md"
+REQ = {"buyer": ["who", "moment", "now", "paid", "paid_kind", "url", "fetched", "tier", "quote"],
+       "channel": ["url", "fetched", "tier", "quote", "payout_verified"]}
+PAID_OK = {"receipt", "review", "order", "invoice", "forum-post", "marketplace-listing"}
+TIERS = {"A", "B"}
+
+def parse(path):
+    txt = open(path, encoding="utf-8").read()
+    m = re.search(r"^---\s*\n(.*?)\n---", txt, re.S | re.M)
+    if not m:
+        return None, "no frontmatter"
+    card, err = {}, None
+    for line in m.group(1).splitlines():
+        if ":" in line:
+            k, v = line.split(":", 1)
+            card[k.strip()] = v.strip()
+    kind = card.get("kind")
+    if kind not in ("buyer", "channel"):
+        return None, "kind must be buyer|channel"
+    for f in REQ[kind]:
+        if not card.get(f) or card[f].startswith("TODO"):
+            return None, "missing field: %s" % f
+    if card["tier"] not in TIERS:
+        return None, "tier C is not evidence"
+    if not card["url"].startswith("http"):
+        return None, "url not clickable"
+    try:
+        datetime.date.fromisoformat(card["fetched"])
+    except Exception:
+        return None, "fetched not YYYY-MM-DD"
+    if kind == "buyer" and card["paid_kind"] not in PAID_OK:
+        return None, "paid_kind not a real transaction proof"
+    return card, None
+
+def main():
+    cards, bad = [], []
+    for p in sorted(glob.glob(os.path.join(EV, "*.md"))):
+        if os.path.basename(p).startswith("_"):
+            continue
+        c, err = parse(p)
+        (cards.append((os.path.basename(p), c)) if c else bad.append((os.path.basename(p), err)))
+    buyers = [c for _, c in cards if c["kind"] == "buyer"]
+    channels = [c for _, c in cards if c["kind"] == "channel"]
+
+    paid_real = [c for c in buyers if c["paid"].startswith("http") and c["paid_kind"] in PAID_OK]
+    def reachable(v):
+        v = (v or "").strip().lower()
+        if v in ("", "none", "-", "n/a", "todo") or v.startswith("todo"):
+            return False
+        return v.startswith("http") or "@" in v or v.startswith("/") or "u/" in v
+    contactable = [c for c in buyers if reachable(c.get("contactable"))]
+    payout = [c for c in channels if c.get("payout_verified", "").lower() == "yes" and c["tier"] == "A"]
+
+    s1 = len(buyers) >= 10
+    s2 = len(paid_real) >= 3
+    s3 = len(contactable) >= 1 and len(payout) >= 1
+    s4 = False
+    if s3 and os.path.exists(PLAN):
+        t = open(PLAN, encoding="utf-8").read()
+        s4 = ("kill_criteria" in t and "cost_cny" in t and "hours" in t and "first_buyer" in t)
+
+    stage = (0 if not os.path.isdir(EV) else 1) if not s1 else (2 if not s2 else (3 if not s3 else (4 if s4 else 3)))
+    print("证据卡: buyer=%d (有效付款证据=%d, 可联系=%d) | channel=%d (已核实出款=%d)"
+          % (len(buyers), len(paid_real), len(contactable), len(channels), len(payout)))
+    for f, e in bad:
+        print("  无效卡 %s: %s" % (f, e))
+    print("当前允许阶段: 阶段 %d" % stage)
+    print("  阶段1 场景卡≥10 : %s" % ("PASS" if s1 else "FAIL (%d/10)" % len(buyers)))
+    print("  阶段2 真实付款≥3 : %s" % ("PASS" if s2 else "FAIL (%d/3)" % len(paid_real)))
+    print("  阶段3 可联系对象 + 已核实收款通道 : %s" % ("PASS" if s3 else "FAIL (对象%d/通道%d)" % (len(contactable), len(payout))))
+    print("  阶段4 方案含 first_buyer/cost_cny/hours/kill_criteria : %s" % ("PASS" if s4 else "FAIL"))
+
+    if stage < 3 and os.path.exists(PLAN):
+        t = open(PLAN, encoding="utf-8").read()
+        head = t[:400]
+        if "作废" not in head and "撤回" not in head and "⚠️" not in head:
+            print("  ✗ 违规: 阶段<3 时 %s 不得作为方案存在（须标作废/撤回）" % PLAN)
+            return 1
+    gate = {1: s1, 2: s2, 3: s3, 4: s4}
+    ok = gate.get(stage, False)
+    print("判定: %s" % ("阶段 %d 判据通过, 可开工下一步" % stage if ok else "未通过——停留在阶段 %d, 唯一动作见 docs/pipeline.md" % stage))
+    return 0 if ok else 1
+
+if __name__ == "__main__":
+    sys.exit(main())
