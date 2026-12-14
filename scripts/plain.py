@@ -64,6 +64,8 @@ def check(label, text):
         if len(re.findall(r"[\u4e00-\u9fff]", s)) > 48:
             bad.append((i, "句子太长（超 48 字）", "拆成两三句"))
     for i, ln in enumerate(text.splitlines(), 1):
+        if "plain:ignore" in ln:
+            continue
         if re.search(r"[\$¥]\s?[\d,]+", ln) and not re.search(r"(等于|意思|就是|相当于|也就是)", ln):
             bad.append((i, "只报了数，没说是啥意思", "补一句人话解释"))
     print("== %s: %d 处" % (label, len(bad)))
