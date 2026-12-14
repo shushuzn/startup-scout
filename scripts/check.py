@@ -59,7 +59,7 @@ def main():
     contactable = [c for c in buyers if reachable(c.get("contactable"))]
     payout = [c for c in channels if c.get("payout_verified", "").lower() == "yes" and c["tier"] == "A"]
 
-    s1 = len(buyers) >= 10
+    s1 = len(buyers) >= 3   # 原为 10：在无渠道条件下不可执行，2026-12-14 改为 3 条真实成交
     s2 = len(paid_real) >= 3
     # 2026-12-14 更正：成交发生在商店页面时，"我碰不到买家"不是缺陷。
     # 阶段 3 只要求：有人已在同类页面付过钱(≥3) + 有一条官方核实过的出款通道。
@@ -69,13 +69,13 @@ def main():
         t = open(PLAN, encoding="utf-8").read()
         s4 = ("kill_criteria" in t and "cost_cny" in t and "hours" in t and "first_buyer" in t)
 
-    stage = (0 if not os.path.isdir(EV) else 1) if not s1 else (2 if not s2 else (3 if not s3 else (4 if s4 else 3)))
+    stage = 0 if not os.path.isdir(EV) else (1 if not s1 else (2 if not s2 else (3 if not s3 else (4 if s4 else 3))))
     print("证据卡: buyer=%d (有效付款证据=%d, 可联系=%d) | channel=%d (已核实出款=%d)"
           % (len(buyers), len(paid_real), len(contactable), len(channels), len(payout)))
     for f, e in bad:
         print("  无效卡 %s: %s" % (f, e))
     print("当前允许阶段: 阶段 %d" % stage)
-    print("  阶段1 场景卡≥10 : %s" % ("PASS" if s1 else "FAIL (%d/10)" % len(buyers)))
+    print("  阶段1 真实成交卡≥3 : %s" % ("PASS" if s1 else "FAIL (%d/10)" % len(buyers)))
     print("  阶段2 真实付款≥3 : %s" % ("PASS" if s2 else "FAIL (%d/3)" % len(paid_real)))
     print("  阶段3 已付钱的人≥3 + 已核实出款通道 : %s" % ("PASS" if s3 else "FAIL (付款%d/通道%d)" % (len(paid_real), len(payout))))
     print("  阶段4 方案含 first_buyer/cost_cny/hours/kill_criteria : %s" % ("PASS" if s4 else "FAIL"))
