@@ -26,6 +26,8 @@ python3 scripts/check.py    # exit 0 = 当前阶段判据满足；exit 1 = 不�
 2. **卖方宣传页不构成需求证据。** `paid` 必须指向第三方或交易痕迹，`paid_kind` 写 `vendor-pricing-page` 之外允许的值。#02（Smith.ai 定价页）、#07（Framer 分成页）、#19（目录站报价页）都是死在这条上。
 3. **一条通路成立 ≠ 方案成立。** 收款通道（channel 卡）只是阶段 3 的一半，另一半必须是"我碰得到的人"。iOS 方案死在这里：Apple 能付钱给我，但没人会搜到我。
 
+4. **不说人话不许交。** 交给本人的任何成品，必须先过 `python3 scripts/plain.py`。`check.py` 在方案阶段会自动调用它，不过就判 FAIL。规则原文见 `docs/rules-说人话.md`。
+
 ## 禁区
 
 `docs/blocked.md` 列出已被证据排除的方向及其排除依据。**新动作开始前先读它**，不得换皮重提。

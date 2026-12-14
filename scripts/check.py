@@ -88,6 +88,12 @@ def main():
             return 1
     gate = {1: s1, 2: s2, 3: s3, 4: s4}
     ok = gate.get(stage, False)
+    # 规定：任何要交给本人看的成品，必须先通过说人话检查。
+    if s3 and os.path.exists(PLAN):
+        rc = os.system("python3 scripts/plain.py %s" % PLAN)
+        if rc != 0:
+            print("  ✗ 规定违反: %s 未通过说人话检查（见 scripts/plain.py）" % PLAN)
+            ok = False
     print("判定: %s" % ("阶段 %d 判据通过, 可开工下一步" % stage if ok else "未通过——停留在阶段 %d, 唯一动作见 docs/pipeline.md" % stage))
     return 0 if ok else 1
 
