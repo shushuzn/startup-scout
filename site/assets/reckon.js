@@ -24,26 +24,26 @@ var T=zh?{
     ["美国境内那一程","46 元","备货代发作废，整个方向作废"],
     ["退货率 / 当月未谈拢个案","10% / 2 次","当月停售复盘"]
   ],
-  rate:"费率与运费未含提现损耗。真正落到你卡上的是 80–85%。不是 100%。",
+  rate:"费率与运费未含提现损耗：真正落到你卡上的是 80–85%，不是 100%。",
   ok:"过",
   watch:"勉强通过 · 带警告",
   no:"不过",
   why:{
-    left:"这一单是负的。先让它转正。别的都免谈。",
-    ship:"运费、关税、报关已经越过 90 元。",
+    left:"这一单是负的。先让它转正，别的都免谈。",
+    ship:"运费、关税、报关，已经越过 90 元。",
     dom:"美国境内那一程过了 46 元。",
-    rr:"退货率过了 10%。评级一降。次月每单还要多交约 6 个百分点。",
-    margin:"毛利不够厚。一单里最贵的一行往往是运费。不是货。",
-    clean:"三处都没越线。剩下多少看你自己填的数。"
+    rr:"退货率过了 10%。评级一降，次月每单还要多交约 6 个百分点。",
+    margin:"毛利不够厚：一单里最贵的一行，往往是运费，不是货。",
+    clean:"三处都没越线。剩下多少，看你自己的数。"
   },
   askBtn:"让它补一句",
   againBtn:"再问一次",
-  askedNote:"免费档限速。这个网络 45 秒内只能问一次。",
+  askedNote:"免费档限速，这个网络 45 秒内只能问一次。",
   sending:"模型在想…",
   label:"模型的旁注",
-  disclaim:"旁注不是结论。结论在上面那张表。",
-  errCors:"没连上。可能被网络或浏览器扩展拦了跨域请求。",
-  errLimit:"这个 IP 刚用过免费额度（45 秒一次）。稍等再点。不点也没关系。结论在上面那张表里。",
+  disclaim:"旁注不是结论；结论在上面那张表。",
+  errCors:"没连上：可能被网络或浏览器扩展拦了跨域请求。",
+  errLimit:"这个 IP 刚用过免费额度（45 秒一次）。稍等再点；不点也没关系，结论在上面那张表里。",
   errOther:"接口回话不正常。",
   promptSys:"你是跨境电商单位经济的复核助手。只依据用户给出的数字补充说明，不得引入任何未出现在这些数字里的事实、费率、政策或案例；判断不了的地方写“未核实”。不得改动表中数字，不得给出新的结论档位。不超过 120 字，中文，不用 Markdown，不写鼓励语，不预测收入。"
 }: {
@@ -62,16 +62,16 @@ var T=zh?{
     ["The US leg","46 CNY","the 3PL route is done, and with it the idea"],
     ["Return rate / failed cases in a month","10% / 2","sales pause that month for a review"]
   ],
-  rate:"None of this counts payout losses. What reaches your bank is 80–85%. Not 100%.",
+  rate:"None of this counts payout losses: what reaches your bank is 80–85%, not 100%.",
   ok:"Passes",
   watch:"Marginal pass · with warnings",
   no:"Does not pass",
   why:{
-    left:"This order is negative. Make it positive first. Nothing else matters.",
+    left:"This order is negative. Make it positive first; nothing else matters.",
     ship:"Freight, duty and customs are past 90 CNY.",
     dom:"The US leg is past 46 CNY.",
     rr:"Returns are past 10%. A downgrade adds about 6 points per order the next month.",
-    margin:"The margin is too thin. The costliest row is usually freight. Not goods.",
+    margin:"The margin is too thin: the costliest row is usually freight, not goods.",
     clean:"None of the three lines is touched. What is left is your own arithmetic."
   },
   askBtn:"Let it add a line",
@@ -80,8 +80,8 @@ var T=zh?{
   sending:"Thinking…",
   label:"A note from the model",
   disclaim:"A note is not the verdict; the table is.",
-  errCors:"No connection. The cross-origin request was blocked, by the network or an extension.",
-  errLimit:"This IP just used its free reply (one per 45 seconds). Wait, or skip it. The verdict is in the table.",
+  errCors:"No connection: the cross-origin request was blocked, by the network or an extension.",
+  errLimit:"This IP just used its free reply (one per 45 seconds). Wait, or skip it — the verdict is in the table.",
   errOther:"The endpoint answered oddly.",
   promptSys:"You are a reviewer of cross-border e-commerce unit economics. Comment only on the figures given; introduce no facts, fees, policies or cases absent from them, and write \"unverified\" where you cannot tell. Do not alter any figure and do not propose a different verdict tier. Under 120 words, no Markdown, no encouragement, no revenue forecasts."
 };
@@ -146,7 +146,7 @@ function render(){
   h+='<p class="cap">'+(zh?"毛利率 ":"Margin ")+d.margin.toFixed(1)+"%。"+T.rate+"</p>";
   h+='<div class="exit"><div class="k">'+(zh?"事先写死的收手线":"Stop lines, fixed in advance")+'</div><ul>'+L.html+"</ul></div>";
   h+='<div class="verdict"><span class="pill '+t+'">'+name+'</span><p class="why">'+reason(d,L.hit)+"</p></div>";
-  h+='<div class="rk-cta"><button type="button" class="btn" id="rk-ask">'+(asked?T.againBtn:T.askBtn)+'</button><span class="tip">'+(asked?T.askedNote:(zh?"免费，不用注册。它不参与判定。":"Free, no sign-up. It does not decide anything."))+"</span></div>";
+  h+='<div class="rk-cta"><button type="button" class="btn" id="rk-ask">'+(asked?T.againBtn:T.askBtn)+'</button><span class="tip">'+(asked?T.askedNote:(zh?"免费，不用注册，它不参与判定。":"Free, no sign-up. It does not decide anything."))+"</span></div>";
   h+='<p class="model-wrap" id="rk-reply" aria-live="polite"></p>';
   box.innerHTML=h;
   if(reply){var rp=el("rk-reply");if(rp){rp.className="model-wrap";rp.innerHTML=reply;}}
