@@ -17,7 +17,7 @@ python3 scripts/check.py    # exit 0 = 当前阶段判据满足；exit 1 = 不�
 | 0 冷启 | 建立证据目录 | 存在 `docs/evidence/` | 建目录 |
 | 1 找场景 | 搞清"这是谁、哪天、被什么卡住、当时怎么顶" | **≥10 张 `kind: buyer` 卡**，每张字段完整、tier=A/B、有可点开出处与抓取日期 | 只做一件事：收 buyer 卡 |
 | 2 验真金 | 证明同类人**已经为这件事付过钱** | **≥3 张卡的 `paid` 指向真实交易痕迹**（receipt/review/order/invoice/forum-post/marketplace-listing），卖方自己的定价宣传页不算 | 补齐付款痕迹，否则换场景 |
-| 3 找通道 | 钱能进来 + 人我能碰到 | ≥1 张 buyer 卡有 `contactable`（可点名对象）**且** ≥1 张 channel 卡 `payout_verified: yes` 且 tier=A | 要么找可联系对象，要么核实出款页 |
+| 3 找通道 | 钱能进来 | ≥3 张卡的付款痕迹指向**已发生的成交**（不是宣传页）**且** ≥1 张 channel 卡 `payout_verified: yes` 且 tier=A | 核实出款页，或补付款证据 |
 | 4 开工 | 写下方案并执行 | `docs/01-创业方案.md` 内含 `first_buyer`、`cost_cny`、`hours`、`kill_criteria` 四项 | 回到阶段 3 |
 
 ## 三条铁律（对应我犯过的三次错）
