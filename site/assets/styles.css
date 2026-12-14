@@ -207,3 +207,68 @@ html[lang^="zh"] .q .a{line-height:1.85}
 html[lang^="zh"] .plan.is-best::before{content:"选这个的人最多"}
 
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* ---------- mobile ---------- */
+html{-webkit-text-size-adjust:100%}
+a,button{touch-action:manipulation}
+section[id]{scroll-margin-top:82px}
+
+@media(max-width:620px){
+  .wrap{padding:0 18px}
+  body{font-size:16px;overflow-wrap:break-word}
+
+  nav .in{height:58px;gap:12px}
+  nav .btn{display:none}
+  section[id]{scroll-margin-top:70px}
+
+  .hero{padding:52px 0 46px}
+  .glow{width:300px;height:300px;right:-120px;top:-84px}
+  .kicker{margin-bottom:16px;letter-spacing:.14em}
+  .cta{gap:11px}
+  .cta .btn{flex:1 1 100%;text-align:center;padding:15px 18px;min-height:50px}
+  .proof{gap:20px 26px;margin-top:36px;padding-top:22px}
+  .proof .n{font-size:23px}
+  .proof .l{max-width:18ch}
+
+  section.pad{padding:48px 0}
+  .lead{font-size:16.5px;margin-bottom:26px}
+  .card{padding:20px 17px}
+  .card .ti{font-size:17px}
+  .step{padding:20px 0}
+
+  .sample-top{padding:16px 17px;gap:10px}
+  .sample .body{padding:17px;gap:22px}
+  .unit{font-size:14.5px}
+  .facts{gap:10px}
+  .exit ul{padding-left:18px}
+
+  .plans{gap:16px}
+  .plan{padding:22px 18px;gap:14px}
+  .plan .pr{font-size:32px}
+  .plan ul{padding-left:18px}
+
+  .q{padding:18px 0}
+  .q .qt{font-size:17px}
+  .band{padding:44px 0}
+  footer .links{gap:4px 20px}
+  .small{font-size:14px}
+}
+
+@media(max-width:880px){
+  .langlink{padding:12px 8px}
+  footer .links a{display:inline-flex;align-items:center;min-height:44px}
+}
+
+@media(hover:none) and (pointer:coarse){
+  .nlinks{gap:26px}
+  .nlinks a{padding:11px 0}
+  .langlink{padding:12px 8px}
+  footer .links a{display:inline-flex;align-items:center;min-height:44px}
+}
+
+@media(max-width:400px){
+  .cards{gap:12px}
+  .unit{font-size:14px}
+  .plan .pr{font-size:30px}
+  html[lang="en"] h1,html[lang^="zh"] h1{font-size:29px}
+}
