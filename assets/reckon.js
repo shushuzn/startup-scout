@@ -29,19 +29,19 @@ var T=zh?{
   watch:"勉强通过 · 带警告",
   no:"不过",
   why:{
-    left:"每单剩下不到零，先把这一单做正再说别的。",
-    ship:"运费加关税加报关已经越过 90 元那条线。",
-    dom:"美国境内那一程越过 46 元。",
-    rr:"退货率越过 10%，评级下调后次月每单约多交 6 个百分点。",
-    margin:"毛利率不到 15%，和站上样本那一档（14.9%）同级：一单里最贵的一行不是货，是运费。",
-    clean:"五条判定线都没碰到。"
+    left:"这一单是负的。先让它转正，别的都免谈。",
+    ship:"运费、关税、报关，已经越过 90 元。",
+    dom:"美国境内那一程过了 46 元。",
+    rr:"退货率过了 10%。评级一降，次月每单还要多交约 6 个百分点。",
+    margin:"毛利不够厚：一单里最贵的一行，往往是运费，不是货。",
+    clean:"三处都没越线。剩下多少，看你自己的数。"
   },
-  askBtn:"让模型补一句（不要 key）",
-  againBtn:"再让它说一句",
+  askBtn:"让它补一句",
+  againBtn:"再问一次",
   askedNote:"免费档限速，这个网络 45 秒内只能问一次。",
   sending:"模型在想…",
-  label:"模型补的一句",
-  disclaim:"这句不是成算的结论：判定来自上面那张表和五条线。",
+  label:"模型的旁注",
+  disclaim:"旁注不是结论；结论在上面那张表。",
   errCors:"没连上：可能被网络或浏览器扩展拦了跨域请求。",
   errLimit:"这个 IP 刚用过免费额度（45 秒一次）。稍等再点，或者不点也没关系——结论在上面那张表里。",
   errOther:"接口回话不正常。",
@@ -67,19 +67,19 @@ var T=zh?{
   watch:"Marginal pass · with warnings",
   no:"Does not pass",
   why:{
-    left:"Nothing is left on a single order. That has to be fixed before anything else.",
-    ship:"Freight, duty and customs are past the 90 CNY line.",
+    left:"This order is negative. Make it positive first; nothing else matters.",
+    ship:"Freight, duty and customs are past 90 CNY.",
     dom:"The US leg is past 46 CNY.",
-    rr:"Returns are past 10%; a rating downgrade adds about 6 percentage points per order the next month.",
-    margin:"Gross margin is under 15%, the same band as the published sample (14.9%): the costliest row is freight, not goods.",
-    clean:"None of the five gates is touched."
+    rr:"Returns are past 10%. A downgrade adds about 6 points per order the next month.",
+    margin:"The margin is too thin: the costliest row is usually freight, not goods.",
+    clean:"None of the three lines is touched. What is left is your own arithmetic."
   },
-  askBtn:"Ask the model for a line (no key)",
-  againBtn:"Ask it again",
+  askBtn:"Let it add a line",
+  againBtn:"Ask again",
   askedNote:"The free tier allows one reply per 45 seconds per IP.",
   sending:"Thinking…",
-  label:"A line from the model",
-  disclaim:"This line is not our verdict. The verdict is the table and the five gates above.",
+  label:"A note from the model",
+  disclaim:"A note is not the verdict; the table is.",
   errCors:"No connection: the cross-origin request was blocked, by the network or an extension.",
   errLimit:"This IP just used its free reply (one per 45 seconds). Wait, or skip it — the verdict is in the table.",
   errOther:"The endpoint answered oddly.",
@@ -146,7 +146,7 @@ function render(){
   h+='<p class="cap">'+(zh?"毛利率 ":"Margin ")+d.margin.toFixed(1)+"%。"+T.rate+"</p>";
   h+='<div class="exit"><div class="k">'+(zh?"事先写死的收手线":"Stop lines, fixed in advance")+'</div><ul>'+L.html+"</ul></div>";
   h+='<div class="verdict"><span class="pill '+t+'">'+name+'</span><p class="why">'+reason(d,L.hit)+"</p></div>";
-  h+='<div class="rk-cta"><button type="button" class="btn" id="rk-ask">'+(asked?T.againBtn:T.askBtn)+'</button><span class="tip">'+(asked?T.askedNote:(zh?"默认值就是站上那份样本的方向。":"The defaults are the published sample."))+"</span></div>";
+  h+='<div class="rk-cta"><button type="button" class="btn" id="rk-ask">'+(asked?T.againBtn:T.askBtn)+'</button><span class="tip">'+(asked?T.askedNote:(zh?"免费，不用注册；它不参与判定。":"Free, no sign-up. It does not decide anything."))+"</span></div>";
   h+='<p class="model-wrap" id="rk-reply" aria-live="polite"></p>';
   box.innerHTML=h;
   if(reply){var rp=el("rk-reply");if(rp){rp.className="model-wrap";rp.innerHTML=reply;}}
