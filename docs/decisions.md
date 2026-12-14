@@ -93,3 +93,12 @@
 - **依据**：`docs/research/06-目录与清单订阅审计.md`。A 级证据：Brilliant Directories 官方页 $97/月、$0 平台抽成、收款须自带 Stripe/PayPal；DirectoryDuck 官方指南自认"Publishing listings does not itself guarantee visitors, advertisers or income"、"A spot on a page nobody visits is worth nothing"；Directorist 官方页已内置"AI 几秒建一个目录"、2 万+ 活跃站长；真实目录站 iTechGuides 挂出 $49/mo 上架、$59/mo 置顶，同站自称收录 4,648 个目录。B 级证据：随机对照实验显示 AI Overviews 使站外点击 −39.8%、零点击搜索 54%→73%；DataForSEO 面板 AI 摘要覆盖率 5.93%（2024-09）→61.43%（2026-08），桌面 #1 结果 CTR −58%；冷邮件平均回复率 5.1%（2024）→3.43%（2026，Woodpecker 2,000 万封样本），另有 0.40% 的反向口径，且可用系统需 $165+/月与 14–60 天邮箱预热。
 - **后续含义**：卡点收敛为两处，且都不是"选哪个赛道"——**已有采购者聚集的分发位**与**收款路径**。前者 02 号已有 A 级证据（Framer 0% 抽成 + 50% 订阅分成、2025 年付给创作者 $6.5M；Shopify App 首 $1M 抽 0%），后者仍未打通。
 - **推翻条件**：① 若复测发现某个平台市场自身带成交流量且能向大陆个人账户出款（Creem / Waffo / Dodo / Paddle / Fiverr 托管任一路径实测通过），#20 与平台市场线可立即重新进入排序；② 若拿到一个非 Google 的存量分发位（某平台目录、某协会、某已有采购流程的场景），#19 的否决理由失效，因为该方向唯一的死因就是分发；③ 若后续出现 AI 摘要未覆盖、且商家必须查证才能决策的清单品类，可在冷邮件之外找到成交路径，再复评。
+
+---
+
+## 2026-12-14 | 撤回对 Framer 的错误记录，#07 撤下，改押 #02 AI 电话接待为主选（验证中）
+
+- **决策**：① **更正 `research/02` 的错误表述**——"模板可拿 50% 订阅分成"是误读，官方原文里 50% 是**推荐订阅佣金（remix / affiliate link，12 个月）**，与模板销售收入是两笔钱；模板销售是"keep 100% of the revenue from your sales"。② **#07 Framer 模板由副线撤下，判为不成立**，获客可达性改判 1 分、现金流 1 分；③ 连带确认：Notion / Etsy / Canva / PromptBase / Framer / Shopify 主题这一整族"在别人市场上卖一次性数字商品"的路线全部过完证据，共同死因是**平台负责展示、不负责结算，也不负责替我建立信任**；④ **主选改为 #02 AI 电话接待**，建档 `docs/directions/02-AI电话接待.md`，以"100 家名单验证漏接 + 做出可演示配置 + 150 封冷邮件 → ≥3 次回复且 ≥1 次问价"为 7 天验收线；⑤ 停止新增赛道扫描，`research` 阶段结束，后续只允许产出验证结果与访谈记录。
+- **依据**：`docs/research/07-Framer模板市场实测.md`（A 级：`framer.com/creators`、`framer.com/help/articles/how-the-creator-program-works/`、`framer.com/marketplace/templates/` 真实列表页逐条结账链接——8 个付费模板全部指向 buy.polar.sh / contra.com / 自建 dub.sh 页，Framer 不经手收款；Trending 28 条中 20 条为免费）。#02 的定价依据为 `smith.ai/pricing` $300/30–$2,100/300 与 `goodcall.com/pricing` $79–$299（均 A 级）；收款成立的依据是 04 号结论——客单 ≥$200 时走 PayPal 中国个人账户即可，绕开 Stripe 缺口。
+- **为什么这次不再往下挑**：前四轮我都在"找一个约束全满足的方向"，结果每一轮只是新增一条否决记录，这本身是逃避决策。剩下的 #02 / #03 不可能靠继续读网页变好，只能靠真实名单与真实对话证伪，所以本轮结束调研、进入执行。
+- **推翻条件**：① 100 家商家电话验证显示基本不漏接 → 痛点不成立，#02 作废并回档案；② 150 封冷邮件 0 回复 → 先改 offer 再试一轮，连续两轮 0 回复则该方向降级；③ 若客户在对话中明确拒绝把电话线交给境外个人（连续 3 次同一理由），"值守"卖点不成立，转 #03（客户只需上传文件，不需交出电话）；④ 若日后证实 Polar / Contra 可向大陆个人账户出款，Framer 免费模板漏斗作为副线重启，但仅作获客钩子，不作主线。
