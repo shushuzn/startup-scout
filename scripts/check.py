@@ -6,7 +6,7 @@
 import os, re, sys, glob, datetime
 
 EV = "docs/evidence"
-PLAN = "docs/01-创业方案.md"
+PLAN = "docs/方案/已定-床底收纳箱.md"
 REQ = {"buyer": ["who", "moment", "now", "paid", "paid_kind", "url", "fetched", "tier", "quote"],
        "channel": ["url", "fetched", "tier", "quote", "payout_verified"]}
 PAID_OK = {"receipt", "review", "order", "invoice", "forum-post", "marketplace-listing"}
@@ -94,7 +94,7 @@ def main():
         if rc != 0:
             print("  ✗ 规定违反: %s 未通过说人话检查（见 scripts/plain.py）" % PLAN)
             ok = False
-    print("判定: %s" % ("阶段 %d 判据通过, 可开工下一步" % stage if ok else "未通过——停留在阶段 %d, 唯一动作见 docs/pipeline.md" % stage))
+    print("判定: %s" % ("阶段 %d 判据通过, 可开工下一步" % stage if ok else "未通过——停留在阶段 %d, 唯一动作见 docs/00-规定.md" % stage))
     return 0 if ok else 1
 
 if __name__ == "__main__":

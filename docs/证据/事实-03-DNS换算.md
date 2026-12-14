@@ -1,5 +1,5 @@
 ---
-id: B-003
+id: 事实-03
 kind: buyer
 tier: A
 url: https://itunes.apple.com/search?term=dns+calculator&country=us&entity=software
