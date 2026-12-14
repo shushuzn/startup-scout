@@ -24,26 +24,26 @@ var T=zh?{
     ["美国境内那一程","46 元","备货代发作废，整个方向作废"],
     ["退货率 / 当月未谈拢个案","10% / 2 次","当月停售复盘"]
   ],
-  rate:"费率与运费未含提现损耗：真正落到你卡上的是 80–85%，不是 100%。",
+  rate:"上面的数没算提现损耗。真正到你卡上大概是 80–85%，不是 100%。",
   ok:"过",
   watch:"勉强通过 · 带警告",
   no:"不过",
   why:{
-    left:"这一单是负的。先让它转正，别的都免谈。",
-    ship:"运费、关税、报关，已经越过 90 元。",
-    dom:"美国境内那一程过了 46 元。",
-    rr:"退货率过了 10%。评级一降，次月每单还要多交约 6 个百分点。",
-    margin:"毛利不够厚：一单里最贵的一行，往往是运费，不是货。",
-    clean:"三处都没越线。剩下多少，看你自己的数。"
+    left:"这一单是亏的。先让它转正，别的以后再说。",
+    ship:"运费加关税加报关超过 90 元了。",
+    dom:"美国境内那段超过 46 元了。",
+    rr:"退货率超过 10%。评级一降，下个月每单还要多交约 6 个百分点。",
+    margin:"毛利太薄。最贵的一行常常是运费，不是货。",
+    clean:"三条线都没超。剩下多少，看你填的数。"
   },
-  askBtn:"让它补一句",
+  askBtn:"让模型补一句",
   againBtn:"再问一次",
-  askedNote:"免费档限速，这个网络 45 秒内只能问一次。",
+  askedNote:"免费接口限速，同一个网络 45 秒只能问一次。",
   sending:"模型在想…",
   label:"模型的旁注",
-  disclaim:"旁注不是结论；结论在上面那张表。",
-  errCors:"没连上：可能被网络或浏览器扩展拦了跨域请求。",
-  errLimit:"这个 IP 刚用过免费额度（45 秒一次）。稍等再点；不点也没关系，结论在上面那张表里。",
+  disclaim:"这只是补充说明，结论看上面的表。",
+  errCors:"没连上。可能被网络或浏览器插件拦了。",
+  errLimit:"这个 IP 刚问过（45 秒一次）。等会儿再点，或者不点也行，结论在上面那张表里。",
   errOther:"接口回话不正常。",
   promptSys:"你是跨境电商单位经济的复核助手。只依据用户给出的数字补充说明，不得引入任何未出现在这些数字里的事实、费率、政策或案例；判断不了的地方写“未核实”。不得改动表中数字，不得给出新的结论档位。不超过 120 字，中文，不用 Markdown，不写鼓励语，不预测收入。"
 }: {
@@ -62,26 +62,26 @@ var T=zh?{
     ["The US leg","46 CNY","the 3PL route is done, and with it the idea"],
     ["Return rate / failed cases in a month","10% / 2","sales pause that month for a review"]
   ],
-  rate:"None of this counts payout losses: what reaches your bank is 80–85%, not 100%.",
+  rate:"None of the figures above include payout losses. What reaches your bank is roughly 80–85%, not 100%.",
   ok:"Passes",
   watch:"Marginal pass · with warnings",
   no:"Does not pass",
   why:{
-    left:"This order is negative. Make it positive first; nothing else matters.",
+    left:"This order loses money. Make it positive first, then talk about anything else.",
     ship:"Freight, duty and customs are past 90 CNY.",
     dom:"The US leg is past 46 CNY.",
-    rr:"Returns are past 10%. A downgrade adds about 6 points per order the next month.",
-    margin:"The margin is too thin: the costliest row is usually freight, not goods.",
-    clean:"None of the three lines is touched. What is left is your own arithmetic."
+    rr:"Returns are past 10%. A downgrade adds about 6 points to every order the next month.",
+    margin:"The margin is too thin. The biggest row is usually freight, not goods.",
+    clean:"None of the three lines is crossed. What is left is whatever you typed."
   },
-  askBtn:"Let it add a line",
+  askBtn:"Let the model add a note",
   againBtn:"Ask again",
-  askedNote:"The free tier allows one reply per 45 seconds per IP.",
+  askedNote:"The free endpoint allows one reply per 45 seconds per network.",
   sending:"Thinking…",
   label:"A note from the model",
-  disclaim:"A note is not the verdict; the table is.",
-  errCors:"No connection: the cross-origin request was blocked, by the network or an extension.",
-  errLimit:"This IP just used its free reply (one per 45 seconds). Wait, or skip it — the verdict is in the table.",
+  disclaim:"This is a note, not the verdict. The table is.",
+  errCors:"No connection. A network or an extension probably blocked the cross-origin request.",
+  errLimit:"This IP just asked (one per 45 seconds). Wait and try again, or skip it; the verdict is in the table.",
   errOther:"The endpoint answered oddly.",
   promptSys:"You are a reviewer of cross-border e-commerce unit economics. Comment only on the figures given; introduce no facts, fees, policies or cases absent from them, and write \"unverified\" where you cannot tell. Do not alter any figure and do not propose a different verdict tier. Under 120 words, no Markdown, no encouragement, no revenue forecasts."
 };
@@ -112,7 +112,7 @@ function readLines(d){
   return {html:out.join(""),hit:hit};
 }
 function check(bad,line,val){
-  return '<li><b>'+line[0]+'</b> '+val+' · '+(zh?"线 ":"line ")+line[1]+' → '+(bad?line[2]:(zh?"过":"clears"))+'</li>';
+  return '<li><b>'+line[0]+'</b> '+val+' · '+(zh?"上限 ":"limit ")+line[1]+' → '+(bad?line[2]:(zh?"过":"clears"))+'</li>';
 }
 
 function tier(d,hits){
@@ -144,9 +144,9 @@ function render(){
   for(var i=0;i<rows.length;i++)h+="<tr><td>"+rows[i][0]+"</td>"+both(rows[i][1])+"</tr>";
   h+='<tr class="total"><td>'+T.total+"</td>"+both(d.left)+"</tr></table>";
   h+='<p class="cap">'+(zh?"毛利率 ":"Margin ")+d.margin.toFixed(1)+"%。"+T.rate+"</p>";
-  h+='<div class="exit"><div class="k">'+(zh?"事先写死的收手线":"Stop lines, fixed in advance")+'</div><ul>'+L.html+"</ul></div>";
+  h+='<div class="exit"><div class="k">'+(zh?"事先定好的止损线":"Stop lines, fixed in advance")+'</div><ul>'+L.html+"</ul></div>";
   h+='<div class="verdict"><span class="pill '+t+'">'+name+'</span><p class="why">'+reason(d,L.hit)+"</p></div>";
-  h+='<div class="rk-cta"><button type="button" class="btn" id="rk-ask">'+(asked?T.againBtn:T.askBtn)+'</button><span class="tip">'+(asked?T.askedNote:(zh?"免费，不用注册，它不参与判定。":"Free, no sign-up. It does not decide anything."))+"</span></div>";
+  h+='<div class="rk-cta"><button type="button" class="btn" id="rk-ask">'+(asked?T.againBtn:T.askBtn)+'</button><span class="tip">'+(asked?T.askedNote:(zh?"免费，不用注册。它不参与判定。":"Free, no sign-up. It does not decide anything."))+"</span></div>";
   h+='<p class="model-wrap" id="rk-reply" aria-live="polite"></p>';
   box.innerHTML=h;
   if(reply){var rp=el("rk-reply");if(rp){rp.className="model-wrap";rp.innerHTML=reply;}}
