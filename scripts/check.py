@@ -5,7 +5,7 @@
 """
 import os, re, sys, glob, datetime
 
-EV = "docs/evidence"
+EV = "docs/证据"
 PLAN = "docs/方案/已定-床底收纳箱.md"
 REQ = {"buyer": ["who", "moment", "now", "paid", "paid_kind", "url", "fetched", "tier", "quote"],
        "channel": ["url", "fetched", "tier", "quote", "payout_verified"]}
@@ -67,7 +67,7 @@ def main():
     s4 = False
     if s3 and os.path.exists(PLAN):
         t = open(PLAN, encoding="utf-8").read()
-        s4 = ("kill_criteria" in t and "cost_cny" in t and "hours" in t and "first_buyer" in t)
+        s4 = all(k in t for k in ("谁掏钱","一单剩多少","六个月怎么走","什么时候停手"))
 
     stage = 0 if not os.path.isdir(EV) else (1 if not s1 else (2 if not s2 else (3 if not s3 else (4 if s4 else 3))))
     print("证据卡: buyer=%d (有效付款证据=%d, 可联系=%d) | channel=%d (已核实出款=%d)"
@@ -78,7 +78,7 @@ def main():
     print("  阶段1 真实成交卡≥3 : %s" % ("PASS" if s1 else "FAIL (%d/10)" % len(buyers)))
     print("  阶段2 真实付款≥3 : %s" % ("PASS" if s2 else "FAIL (%d/3)" % len(paid_real)))
     print("  阶段3 已付钱的人≥3 + 已核实出款通道 : %s" % ("PASS" if s3 else "FAIL (付款%d/通道%d)" % (len(paid_real), len(payout))))
-    print("  阶段4 方案含 first_buyer/cost_cny/hours/kill_criteria : %s" % ("PASS" if s4 else "FAIL"))
+    print("  阶段4 方案写清四件事 : %s" % ("PASS" if s4 else "FAIL"))
 
     if stage < 3 and os.path.exists(PLAN):
         t = open(PLAN, encoding="utf-8").read()
