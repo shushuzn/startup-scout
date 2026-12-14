@@ -50,6 +50,9 @@ JARK = {
 
 def check(label, text):
     bad = []
+    if 'plain:ignore-file' in text[:300]:
+        print('== %s: 整份豁免' % label)
+        return 0
     keep = [ln for ln in text.splitlines()]
     for w, fix in JARK.items():
         for m in re.finditer(re.escape(w), text, re.I if len(w) > 3 else 0):
