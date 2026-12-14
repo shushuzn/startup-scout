@@ -6,7 +6,7 @@
 import os, re, sys, glob, datetime
 
 EV = "docs/证据"
-PLAN = "docs/方案/已定-床底收纳箱.md"
+PLAN = "docs/方案/已定-办公桌脚凳.md"
 REQ = {"buyer": ["who", "moment", "now", "paid", "paid_kind", "url", "fetched", "tier", "quote"],
        "channel": ["url", "fetched", "tier", "quote", "payout_verified"]}
 PAID_OK = {"receipt", "review", "order", "invoice", "forum-post", "marketplace-listing"}
@@ -23,8 +23,15 @@ def parse(path):
             k, v = line.split(":", 1)
             card[k.strip()] = v.strip()
     kind = card.get("kind")
-    if kind not in ("buyer", "channel"):
+    if kind not in ("buyer", "channel", "fact"):
         return None, "kind must be buyer|channel"
+    if kind == "fact":
+        for f in ("url","fetched","tier","quote"):
+            if not card.get(f) or card[f].startswith("TODO"):
+                return None, "fact missing "+f
+        if card["tier"] not in TIERS or not card["url"].startswith("http"):
+            return None, "fact tier/url invalid"
+        return card, None
     for f in REQ[kind]:
         if not card.get(f) or card[f].startswith("TODO"):
             return None, "missing field: %s" % f
