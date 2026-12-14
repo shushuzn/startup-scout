@@ -6,7 +6,14 @@
 
 ## 已部署
 
-给客户看的落地页：[英文版](https://shushuzn.github.io/startup-scout/) ｜ [中文版](https://shushuzn.github.io/startup-scout/zh.html)
+给客户看的落地页，拆成四页，中英各一份：
+
+| 页面 | 英文 | 中文 |
+|---|---|---|
+| 首页：结论与四问 | [打开](https://shushuzn.github.io/startup-scout/) | [打开](https://shushuzn.github.io/startup-scout/zh.html) |
+| 五道闸与常见问题 | [打开](https://shushuzn.github.io/startup-scout/method.html) | [打开](https://shushuzn.github.io/startup-scout/zh-method.html) |
+| 样本与付费简报的差别 | [打开](https://shushuzn.github.io/startup-scout/sample.html) | [打开](https://shushuzn.github.io/startup-scout/zh-sample.html) |
+| 价格与退款规则 | [打开](https://shushuzn.github.io/startup-scout/pricing.html) | [打开](https://shushuzn.github.io/startup-scout/zh-pricing.html) |
 
 | 扫码开英文页 | 扫码开中文页 |
 |---|---|
