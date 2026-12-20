@@ -20,31 +20,31 @@ var T=zh?{
   lineRet:"退货成本分摊",
   total:"结余",
   lines:[
-    ["运费、关税与报关","90 元","直发方案不成立"],
-    ["美国境内段","46 元","代发方案不成立，该方向整体不成立"],
-    ["退货率 / 当月未达成个案","10% / 2 次","当月暂停销售并复盘"]
+    ["运费、关税与报关","90 元","该条件下直发方案不成立"],
+    ["美国境内段","46 元","该条件下代发方案不成立，整个方向也应放弃"],
+    ["退货率 / 当月未达成个案","10% / 2 次","当月应暂停销售并重新复盘"]
   ],
-  rate:"未计入提现损耗。实际到手约为 80–85%，并非 100%。",
+  rate:"上述结果尚未计入提现环节产生的损耗，实际到手金额通常约为销售额的 80–85%，而不是 100%。",
   ok:"通过",
   watch:"边际通过 · 需注意",
   no:"不通过",
   why:{
-    left:"该单为亏损，须先转为正结余。",
-    ship:"运费、关税与报关合计超过 90 元。",
-    dom:"美国境内段超过 46 元。",
-    rr:"退货率超过 10%。评级下降后，次月每单成本约增加 6 个百分点。",
-    margin:"毛利过低。主要成本为运费，而非货品。",
-    clean:"三项止损线均未触及。结余金额取决于所填数据。"
+    left:"当前填写的单笔数据计算结果为亏损，应当先调整售价或成本结构，使结余转为正数之后再继续评估。",
+    ship:"运费、关税与报关费用合计已经超过 90 元的止损上限，因此该方案在当前条件下不应继续推进。",
+    dom:"美国境内段运费已经超过 46 元的止损上限，因此代发方案在当前条件下不成立，该方向应整体放弃。",
+    rr:"退货率已经超过 10% 的止损上限，一旦账户评级因此下降，次月每单成本预计还会增加约 6 个百分点。",
+    margin:"当前毛利率低于预设的 15% 边际标准，而主要成本来自运费而非货品本身，因此该单仅能视为边际通过。",
+    clean:"三项止损线均未被触及，最终结余金额取决于你所填写的各项数据是否完整准确。"
   },
   askBtn:"获取模型补充说明",
   againBtn:"再次请求",
-  askedNote:"每 45 秒可请求一次。",
-  sending:"生成中…",
+  askedNote:"同一页面每 45 秒可以请求一次补充说明。",
+  sending:"正在生成补充说明，请稍候…",
   label:"模型补充说明",
-  disclaim:"仅为补充说明，不构成结论。",
-  errCors:"连接失败，可能由网络或浏览器扩展拦截。",
-  errLimit:"已请求过一次，每 45 秒可请求一次。结论见上方。",
-  errOther:"接口返回异常。",
+  disclaim:"以上内容仅为补充说明，不构成正式结论。",
+  errCors:"请求未能成功连接，可能是网络环境或浏览器扩展拦截了本次请求。",
+  errLimit:"此前已经请求过一次补充说明，同一页面每 45 秒只能请求一次，正式结论仍以上方显示为准。",
+  errOther:"接口返回的内容格式异常，暂时无法生成补充说明。",
   promptSys:"你是跨境电商单位经济的复核助手。只依据用户给出的数字补充说明，不得引入任何未出现在这些数字里的事实、费率、政策或案例；判断不了的地方写“未核实”。不得改动表中数字，不得给出新的结论档位。不超过 120 字，中文，不用 Markdown，不写鼓励语，不预测收入。"
 }: {
   head:"Single-order calculation (figures entered)",
@@ -58,31 +58,31 @@ var T=zh?{
   lineRet:"Returns per order",
   total:"Net result",
   lines:[
-    ["Freight, duty and customs","90 CNY","the direct-ship option fails"],
-    ["US domestic leg","46 CNY","the fulfilment option fails, and with it the idea"],
-    ["Return rate / unresolved cases in a month","10% / 2","pause sales for the month and review"]
+    ["Freight, duty and customs","90 CNY","the direct-ship option does not hold under these conditions"],
+    ["US domestic leg","46 CNY","the fulfilment option does not hold and the idea should be abandoned"],
+    ["Return rate / unresolved cases in a month","10% / 2","sales should be paused for the month and reviewed again"]
   ],
-  rate:"Withdrawal losses are not included. Net proceeds are approximately 80–85%, not 100%.",
+  rate:"The calculation does not include losses arising at withdrawal, so actual proceeds are normally about 80–85% of sales rather than 100%.",
   ok:"Passes",
   watch:"Marginal pass · warning",
   no:"Does not pass",
   why:{
-    left:"This order is a loss. Return it to positive first.",
-    ship:"Freight, duty and customs exceed 90 CNY.",
-    dom:"The US domestic leg exceeds 46 CNY.",
-    rr:"Returns exceed 10%. A rating downgrade adds about 6 percentage points of cost per order in the following month.",
-    margin:"Gross margin is too low; freight, not goods, is the main cost.",
-    clean:"No stop line is crossed. The net result depends on the figures entered."
+    left:"The single order entered currently produces a loss, so the price or cost structure should be adjusted until the net result becomes positive before the idea is evaluated further.",
+    ship:"Freight, duty and customs already exceed the 90 CNY stop limit, so the option should not proceed under the current conditions.",
+    dom:"The US domestic leg already exceeds the 46 CNY stop limit, so the fulfilment option does not hold under the current conditions and the idea should be abandoned.",
+    rr:"The return rate already exceeds the 10% stop limit, and if the account rating falls as a result, cost per order is likely to rise by about 6 percentage points in the following month.",
+    margin:"Gross margin is below the 15% marginal threshold we set, and because freight rather than goods is the main cost, the order qualifies only as a marginal pass.",
+    clean:"None of the three stop lines has been crossed, and the final net result depends on whether the figures entered are complete and accurate."
   },
   askBtn:"Get a model note",
   againBtn:"Request again",
-  askedNote:"One request every 45 seconds.",
-  sending:"Generating…",
+  askedNote:"One supplementary note may be requested every 45 seconds on this page.",
+  sending:"Generating the supplementary note, please wait…",
   label:"Model note",
-  disclaim:"Supplementary note only; not the verdict.",
-  errCors:"Connection failed; the network or an extension may have blocked it.",
-  errLimit:"Already requested. One request every 45 seconds. The verdict is shown above.",
-  errOther:"The endpoint returned an unexpected response.",
+  disclaim:"The text above is a supplementary note only and does not constitute the verdict.",
+  errCors:"The connection failed, possibly because the network or a browser extension blocked the request.",
+  errLimit:"A note has already been requested; one request is allowed every 45 seconds, and the verdict is shown above.",
+  errOther:"The endpoint returned a response in an unexpected format, so no supplementary note can be generated.",
   promptSys:"You are a reviewer of cross-border e-commerce unit economics. Comment only on the figures given; introduce no facts, fees, policies or cases absent from them, and write \"unverified\" where you cannot tell. Do not alter any figure and do not propose a different verdict tier. Under 120 words, no Markdown, no encouragement, no revenue forecasts."
 };
 
@@ -105,7 +105,7 @@ function readLines(d){
   out.push(check(d.s>90,l[0],f2(d.s)+" "+T.cny));
   if(d.s>90)hit.push("ship");
   if(isFinite(d.dom)){out.push(check(d.dom>46,l[1],f2(d.dom)+" "+T.cny));if(d.dom>46)hit.push("dom");}
-  else out.push('<li><b>'+l[1][0]+'</b> '+(zh?"未填 → 不校验该项":"not filled → not checked")+'</li>');
+  else out.push('<li><b>'+l[1][0]+'</b> '+(zh?"该项没有填写，因此本次不校验该指标":"This item was left blank, so the check has been skipped")+'</li>');
   var bad=d.rr>10;
   out.push(check(bad,l[2],(d.rr.toFixed?d.rr.toFixed(1):d.rr)+"%"));
   if(bad)hit.push("rr");
