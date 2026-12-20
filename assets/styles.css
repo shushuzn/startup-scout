@@ -101,7 +101,7 @@ h1 em{font-style:normal;color:var(--mint)}
 .hero .btn:hover{background:#fff;border-color:#fff}
 .hero .btn.ghost{background:transparent;color:#f5f2e9;border-color:rgba(245,242,233,.38)}
 .hero .btn.ghost:hover{background:transparent;border-color:#f5f2e9;color:#fff}
-.cta .note{font-size:13px;color:#9db7aa;max-width:32ch;line-height:1.6}
+.cta .note{font-size:13px;color:#9db7aa;max-width:40ch;line-height:1.6}
 .proof{display:flex;gap:34px;flex-wrap:wrap;margin-top:52px;padding-top:26px;border-top:1px solid rgba(245,242,233,.22)}
 .proof > div{flex:1 1 200px}
 .proof .n{font-size:26px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin-bottom:6px}
@@ -117,6 +117,7 @@ h1 em{font-style:normal;color:var(--mint)}
 .ticket .tr .tv.neg{color:var(--red)}
 .ticket .tot{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding-top:12px;font-weight:800;font-size:16px}
 .ticket .tot .tv{font-variant-numeric:tabular-nums;color:var(--good);white-space:nowrap}
+.ticket .tot .tv.neg{color:var(--red)}
 .ticket .tot .usd{font-size:12px;font-weight:600;color:var(--ink3);margin-left:4px}
 .ticket .tf{margin-top:12px;font-size:12.5px;line-height:1.55;color:var(--ink3)}
 @media(max-width:980px){
@@ -155,6 +156,8 @@ section.pad.on-card{background:var(--card);border-top:1px solid var(--line);bord
 
 /* ---------- filters ---------- */
 .steps{display:grid;grid-template-columns:repeat(5,1fr);border-top:2px solid var(--ink)}
+.steps.cols3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:900px){.steps.cols3{grid-template-columns:1fr}}
 .step{padding:18px 18px 4px 0;border-right:1px solid var(--line)}
 .step:last-child{border-right:none}
 .step .num{font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}

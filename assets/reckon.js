@@ -175,7 +175,7 @@ function ask(){
     signal:ctl?ctl.signal:undefined,
     body:JSON.stringify({model:MODEL,messages:[
       {role:"system",content:T.promptSys},
-      {role:"user",content:(zh?"方向：停产窗户的替换五金件，跨境直发。数字：":"Idea: replacement hardware for discontinued windows, shipped direct. Figures: ")+brief(d)}
+      {role:"user",content:(zh?"数字：":"Figures: ")+brief(d)}
     ]})
   }).then(function(res){
     return res.text().then(function(txt){
