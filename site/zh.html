@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>成算 · 先算清楚，再决定做不做</title>
-<meta name="description" content="一次只核一个方向：平台官方费率、同类商品在售价、今年的进口新规和货运价卡。下单前先算清每单剩多少，定好亏到哪就停。">
+<title>成算 · 先算账，再掏钱</title>
+<meta name="description" content="一个方向一页纸：平台抽成、运费、关税逐项算清，写清每单剩多少和止损线。算不平就劝退，样本是一个被否掉的案例。">
 <link rel="stylesheet" href="assets/styles.css">
 </head>
 <body>
@@ -18,7 +18,7 @@
       <a href="zh-pricing.html">价格</a>
     </div>
     <a class="langlink" href="index.html">EN</a>
-    <a class="btn" href="zh-sample.html">看一份样本</a>
+    <a class="btn" href="zh-sample.html">看劝退样本</a>
   </div>
 </nav>
 
@@ -30,28 +30,29 @@
     <h1>先算清楚，<br><em>再决定</em>做不做。</h1>
     <p class="sub">平台扣多少、运费多少、关税多少，一单最后剩多少。下单前先定好亏到哪就停。</p>
     <div class="cta">
-      <a class="btn" href="zh-sample.html">看一份样本</a>
+      <a class="btn" href="zh-sample.html">看一份劝退样本</a>
       <a class="btn ghost" href="zh-pricing.html">看价格</a>
       <a class="btn ghost" href="#reckon">自己算一单</a>
-      <span class="note">第一期正在做。这里的样本就出自第一期。</span>
+      <span class="note">月报免费。单方向一页纸 ¥99，首批 5 份。</span>
     </div>
     </div>
-      <aside class="ticket" aria-label="一单的账">
-        <div class="th"><span class="tk">按默认数算的一单</span><span class="tpill">勉强通过</span></div>
-        <div class="tr"><span>售价</span><span class="tv">168.00</span></div>
-        <div class="tr"><span>货 + 包装</span><span class="tv neg">−25.00</span></div>
-        <div class="tr"><span>运费、关税、报关</span><span class="tv neg">−75.00</span></div>
-        <div class="tr"><span>平台抽成</span><span class="tv neg">−24.03</span></div>
-        <div class="tr"><span>推广 + 月租</span><span class="tv neg">−6.00</span></div>
-        <div class="tr"><span>退货</span><span class="tv neg">−13.00</span></div>
-        <div class="tot"><span>剩下</span><span class="tv">24.97 元<span class="usd">≈ 3.72 美元</span></span></div>
-        <div class="tf">毛利率 14.9%。最贵的一项是运费，不是货。</div>
+      <aside class="ticket" aria-label="劝退样本">
+        <div class="th"><span class="tk">劝退样本 · 亚马逊床底收纳</span><span class="tpill">劝退</span></div>
+        <div class="tr"><span>售价，两件套</span><span class="tv">$39.99</span></div>
+        <div class="tr"><span>平台抽成 15%</span><span class="tv neg">−43 元</span></div>
+        <div class="tr"><span>进货两件</span><span class="tv neg">−59~83 元</span></div>
+        <div class="tr"><span>海运包税到仓</span><span class="tv neg">−53~63 元</span></div>
+        <div class="tr"><span>平台代发</span><span class="tv neg">−64~67 元</span></div>
+        <div class="tr"><span>仓租和退货</span><span class="tv neg">−9 元</span></div>
+        <div class="tr"><span>广告，按下限</span><span class="tv neg">−35~45 元</span></div>
+        <div class="tot"><span>剩下</span><span class="tv neg">−17 ~ +25 元</span></div>
+        <div class="tf">供货谈到最低、广告压到下限，也只是打平。结论：不投。</div>
       </aside>
     </div>
     <div class="proof">
-      <div><div class="n">12.7% 加每单 0.40 美元</div><div class="l">平台抽成，抄自官方费率页，不是估的。</div></div>
-      <div><div class="n">80–85%</div><div class="l">扣掉提现和换汇后到手这么多。不按 100% 算。</div></div>
-      <div><div class="n">一个止损数字</div><div class="l">每份简报都写清楚，下单前定好。</div></div>
+      <div><div class="n">15%</div><div class="l">亚马逊平台抽成，抄自 2026 官方费率表。</div></div>
+      <div><div class="n">117–130 元</div><div class="l">运费加代发，比两件货 59–83 元还贵。</div></div>
+      <div><div class="n">劝退一个方向</div><div class="l">算不平就写清楚为什么，不投。</div></div>
     </div>
   </div>
 </div>
@@ -71,7 +72,7 @@
       <div class="field opt"><label for="rk-dom">美国境内那一程（元，可不填）</label><input id="rk-dom" inputmode="decimal" placeholder="不填，这条就不判"></div>
     </form>
     <div id="rk-out"></div>
-    <noscript><p class="cap">要开 JavaScript 才能算。样本页是静态的，同样的算式写在那里。</p></noscript>
+    <noscript><p class="cap">要开 JavaScript 才能算。样本页是静态的，账目逐项写在那里。</p></noscript>
   </div>
 </section>
 
@@ -92,13 +93,25 @@
   </div>
 </section>
 
+<section class="pad" id="subscribe">
+  <div class="wrap">
+    <div class="tag">订阅</div>
+    <h2 class="h2">每月一封，发到你邮箱。</h2>
+    <p class="lead">发邮件到 <a href="mailto:3523424986@qq.com">3523424986@qq.com</a>，标题写“订阅”。每月一封月报，第一期出来时再通知一次。不发广告。</p>
+    <div class="cta">
+      <a class="btn" href="mailto:3523424986@qq.com?subject=%E8%AE%A2%E9%98%85">发邮件订阅</a>
+      <span class="tip">不想收，回一封邮件就退订。</span>
+    </div>
+  </div>
+</section>
+
 <div class="band">
   <div class="wrap">
     <div>
       <h3>样本好不好，你自己看。</h3>
       <p>每个数都有出处和日期。看完再谈钱。</p>
     </div>
-    <a class="btn" href="zh-sample.html">看样本</a>
+    <a class="btn" href="zh-sample.html">看劝退样本</a>
   </div>
 </div>
 
