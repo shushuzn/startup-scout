@@ -25,7 +25,7 @@ import {
 const SERVER_NAME = "startup-scout";
 const SERVER_VERSION = "0.5.0";
 const SERVER_INSTRUCTIONS =
-  "成算 Reckoned public MCP. For factual claims, check the public pages (search_site, list_pages, get_page) and the public evidence records (list_evidence, get_evidence). Run the five-question screen in order with list_screening_questions then screen_idea; calculate one order with calculate_unit_economics and compare two scenarios with compare_scenarios, and test price/ad ranges with sensitivity_analysis. The same server is exposed over cloud Streamable HTTP and local stdio; the current cloud tier is free.";
+  "成算 Reckoned public MCP. For factual claims, check the public pages (search_site, list_pages, get_page) and the public evidence records (list_evidence, get_evidence). Run the five-question screen in order with list_screening_questions then screen_idea; calculate one order with calculate_unit_economics and compare two scenarios with compare_scenarios, and test price/ad ranges with sensitivity_analysis. The same server is exposed over cloud Streamable HTTP and local stdio; the current cloud tier is the paid edition, free for a limited time.";
 
 const jsonResult = (data) => ({
   content: [{ type: "text", text: JSON.stringify(data, null, 2) }],

@@ -74,11 +74,11 @@ test("parses the five method questions in order", () => {
   assert.equal(en.questions[0].title, "Can the funds be withdrawn?");
 });
 
-test("parses MCP pricing: monthly and usage models, free on launch", () => {
+test("parses MCP pricing: monthly and usage models, paid edition limited-time free", () => {
   const zh = getMcpPricing("zh");
   const en = getMcpPricing("en");
   for (const pricing of [zh, en]) {
-    assert.equal(pricing.status, "coming_soon");
+    assert.equal(pricing.status, "limited_time_free");
     assert.equal(pricing.models.length, 2);
     assert.deepEqual(
       pricing.models.map((model) => model.id),
@@ -97,9 +97,9 @@ test("parses MCP pricing: monthly and usage models, free on launch", () => {
   assert.equal(zh.models[1].regularPrice.USD, 0.01);
   assert.equal(zh.models[1].includedCalls, null);
   assert.equal(zh.models[1].overagePerCall, null);
-  assert.match(zh.heading, /敬请期待/);
-  assert.equal(zh.statusLabel, "敬请期待");
-  assert.equal(en.statusLabel, "Coming soon");
+  assert.match(zh.heading, /限时免费/);
+  assert.equal(zh.statusLabel, "限时免费");
+  assert.equal(en.statusLabel, "Limited-time free");
   assert.throws(() => getMcpPricing("fr"), /Unsupported language/);
 });
 

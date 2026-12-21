@@ -18,7 +18,7 @@ test("serves remote MCP over Streamable HTTP", async (t) => {
   assert.equal(health.ok, true);
   assert.equal(health.transport, "streamable-http");
   assert.equal(health.access, "free");
-  assert.equal(health.tier, "free");
+  assert.equal(health.tier, "limited_time_free");
 
   const client = new Client({ name: "startup-scout-http-test", version: "0.0.0" });
   const transport = new StreamableHTTPClientTransport(

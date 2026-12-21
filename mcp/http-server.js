@@ -122,7 +122,7 @@ export function createHttpServer(options = {}) {
         transport: "streamable-http",
         endpoint: "/mcp",
         access: apiKeys.size > 0 ? "api_key" : "free",
-        tier: "free",
+        tier: "limited_time_free",
         freeLimitPerMinute:
           Number.isFinite(freeLimitPerMinute) && freeLimitPerMinute > 0
             ? freeLimitPerMinute
