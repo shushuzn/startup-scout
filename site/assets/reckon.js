@@ -36,7 +36,7 @@ var T=zh?{
     dom:"美国境内段运费已经超过 46 元的止损上限，因此代发方案在当前条件下不成立，该方向应整体放弃。",
     rr:"退货率已经超过 10% 的止损上限，一旦账户评级因此下降，次月每单成本预计还会增加约 6 个百分点。",
     margin:"当前毛利率低于预设的 15% 边际标准，而主要成本来自运费而非货品本身，因此该单仅能视为边际通过。",
-    clean:"三项止损线均未被触及，最终结余金额取决于你所填写的各项数据是否完整准确。"
+    clean:"止损线均未被触及，最终结余金额取决于你所填写的各项数据是否完整准确。"
   },
   askBtn:"获取模型补充说明",
   againBtn:"再次请求",
@@ -76,7 +76,7 @@ var T=zh?{
     dom:"The US domestic leg already exceeds the 46 CNY stop limit, so the fulfilment option does not hold under the current conditions and the idea should be abandoned.",
     rr:"The return rate already exceeds the 10% stop limit, and if the account rating falls as a result, cost per order is likely to rise by about 6 percentage points in the following month.",
     margin:"Gross margin is below the 15% marginal threshold we set, and because freight rather than goods is the main cost, the order qualifies only as a marginal pass.",
-    clean:"None of the three stop lines has been crossed, and the final net result depends on whether the figures entered are complete and accurate."
+    clean:"None of the stop lines has been crossed, and the final net result depends on whether the figures entered are complete and accurate."
   },
   askBtn:"Get a model note",
   againBtn:"Request again",

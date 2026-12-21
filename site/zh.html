@@ -63,12 +63,12 @@
   </div>
 </div>
 
-<section class="spec-strip" aria-label="系统指标">
+<section class="spec-strip" aria-label="系统能力">
   <div class="wrap">
-    <div class="spec"><b>8</b><span>中英文页面</span></div>
-    <div class="spec"><b>5</b><span>公开证据卡</span></div>
-    <div class="spec"><b>14</b><span>MCP 工具</span></div>
-    <div class="spec"><b>3</b><span>服务档位</span></div>
+    <div class="spec"><b>公开</b><span>页面与来源</span></div>
+    <div class="spec"><b>可查</b><span>证据与原话</span></div>
+    <div class="spec"><b>可算</b><span>单笔与敏感性</span></div>
+    <div class="spec"><b>可接</b><span>MCP 本地运行</span></div>
   </div>
 </section>
 
@@ -76,7 +76,7 @@
   <div class="wrap">
     <div class="tag">测算工具</div>
     <h2 class="h2">输入单笔交易数据，查看扣除各项成本后的结余金额。</h2>
-    <p class="lead">请依据实际单笔交易填入相应数据，平台佣金按交易金额的 12.7% 另加每笔 0.40 美元单独计算；计算结果中的结余必须为正数，且下列三项止损线中任意一项被触及时都应立即停止。毛利率低于 15% 的项目仅视为边际通过，需要说明的是，该 15% 的阈值属于本产品自行设定的判断标准，并非公开可查的行业费率。</p>
+    <p class="lead">请依据实际单笔交易填入相应数据，平台佣金按交易金额的 12.7% 另加每笔 0.40 美元单独计算；计算结果中的结余必须为正数，且下列止损线中任意一项被触及时都应立即停止。毛利率低于 15% 的项目仅视为边际通过，需要说明的是，该 15% 的阈值属于本产品自行设定的判断标准，并非公开可查的行业费率。</p>
     <form class="form" autocomplete="off">
       <div class="field"><label for="rk-p">单笔售价（元）</label><input id="rk-p" inputmode="decimal" value="168"></div>
       <div class="field"><label for="rk-g">货品与包装（元）</label><input id="rk-g" inputmode="decimal" value="25"></div>
@@ -100,12 +100,12 @@
       <div class="node">
         <div class="no">01</div>
         <div class="nt">公开页面与证据</div>
-        <div class="nd">中英文 8 个页面与 5 张证据卡，保留原话、来源链接与抓取日期。</div>
-        <div class="chips"><span>8 页面</span><span>5 证据卡</span></div>
+        <div class="nd">中英文页面与公开证据卡，保留原话、来源链接与抓取日期。</div>
+        <div class="chips"><span>中英文</span><span>证据卡</span></div>
       </div>
       <div class="node">
         <div class="no">02</div>
-        <div class="nt">五问顺序筛选</div>
+        <div class="nt">顺序筛选</div>
         <div class="nd">资金到账、佣金覆盖、客户来源、开发依赖与平台自建，任一项不通过即终止。</div>
         <div class="chips"><span>固定顺序</span><span>首个失败点</span></div>
       </div>
@@ -118,7 +118,7 @@
       <div class="node">
         <div class="no">04</div>
         <div class="nt">MCP 与报告输出</div>
-        <div class="nd">14 个工具与 10 个资源，覆盖页面、证据、筛选、测算、对比、敏感性与计费查询。</div>
+        <div class="nd">覆盖页面、证据、筛选、测算、对比、敏感性与计费查询。</div>
         <div class="chips"><span>stdio</span><span>只读</span><span>可调用</span></div>
       </div>
     </div>
@@ -129,8 +129,8 @@
 <section class="pad" id="what">
   <div class="wrap">
     <div class="tag">交付内容</div>
-    <h2 class="h2">每个方向提供一份简报，逐项回答四个问题。</h2>
-    <p class="lead">整份简报的阅读时间约为十分钟，足以支持是否投入的决策；对于无法查证的数据，我们会统一标注为“未核实”。</p>
+    <h2 class="h2">每个方向提供一份简报，逐项回答关键问题。</h2>
+    <p class="lead">整份简报的阅读时间较短，足以支持是否投入的决策；对于无法查证的数据，我们会统一标注为“未核实”。</p>
     <div class="cards">
       <div class="card"><div class="ic">01</div><div class="ti">资金占用</div><div class="de">报告会说明货款、样品费用与相关订阅费用各自需要占用多少资金、占用周期有多长，以及在商品滞销的情况下能够回收的比例或金额。</div></div>
       <div class="card"><div class="ic">02</div><div class="ti">回款金额与周期</div><div class="de">报告会说明平台佣金、支付通道费用、提现费用与货币兑换成本各自扣除多少，以及从交易完成到资金实际到账通常需要多少个工作日。</div></div>
@@ -149,7 +149,7 @@
       <div>
         <div class="tag">MCP</div>
         <h2 class="h2">把核算、证据与情景分析接入 AI 客户端。</h2>
-        <p class="lead">成算 MCP 以本地 stdio 运行，直接读取公开页面与证据文件，不写入用户数据。当前提供 14 个工具与 10 个资源，覆盖页面、证据、五问筛选、单笔测算、情景对比、敏感性分析与计费查询。</p>
+        <p class="lead">成算 MCP 以本地 stdio 运行，直接读取公开页面与证据文件，不写入用户数据。覆盖页面、证据、筛选、单笔测算、情景对比、敏感性与计费查询。</p>
         <ul class="mcp-list">
           <li><b>只读</b>：不保存输入，不修改仓库</li>
           <li><b>可复核</b>：证据卡保留原话、链接与查阅日期</li>
