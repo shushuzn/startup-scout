@@ -17,11 +17,14 @@ import { getEvidence, listEvidence } from "./lib/evidence.js";
 import {
   FIVE_QUESTIONS,
   calculateUnitEconomics,
+  compareUnitEconomics,
   screenIdea,
 } from "./lib/calculator.js";
 
 const SERVER_NAME = "startup-scout";
-const SERVER_VERSION = "0.2.0";
+const SERVER_VERSION = "0.3.0";
+const SERVER_INSTRUCTIONS =
+  "成算 Reckoned public MCP. For factual claims, check the public pages (search_site, list_pages, get_page) and the public evidence records (list_evidence, get_evidence). Run the five-question screen in order with list_screening_questions then screen_idea; calculate one order with calculate_unit_economics and compare two scenarios with compare_scenarios. The server is read-only; both billing models are free for a limited time.";
 
 const jsonResult = (data) => ({
   content: [{ type: "text", text: JSON.stringify(data, null, 2) }],
@@ -50,11 +53,36 @@ const pageIdSchema = z
 
 const money = (label) => z.number().min(0).optional().default(0).describe(label);
 
+const economicsFields = {
+  price: z.number().min(0).describe("Selling price per order."),
+  currency: z
+    .enum(["CNY", "USD"])
+    .optional()
+    .default("CNY")
+    .describe("Currency code for display."),
+  orders: z.number().positive().optional().default(1).describe("Number of orders."),
+  platformFeePct: money("Platform commission as a percentage of revenue."),
+  paymentFeePct: money("Payment processing fee as a percentage of revenue."),
+  cogs: money("Product cost per order."),
+  freight: money("Freight cost per order."),
+  duty: money("Duty / tax cost per order."),
+  fulfillment: money("Fulfillment / dropship handling cost per order."),
+  storage: money("Storage cost per order."),
+  returns: money("Expected returns / refund cost per order."),
+  ads: money("Ad spend per order."),
+  other: money("Other variable cost per order."),
+};
+
+const economicsSchema = z.object(economicsFields);
+
 export function createServer() {
-  const server = new McpServer({
-    name: SERVER_NAME,
-    version: SERVER_VERSION,
-  });
+  const server = new McpServer(
+    {
+      name: SERVER_NAME,
+      version: SERVER_VERSION,
+    },
+    { instructions: SERVER_INSTRUCTIONS },
+  );
 
   server.registerTool(
     "list_pages",
@@ -193,28 +221,26 @@ export function createServer() {
       title: "Calculate unit economics",
       description:
         "Calculate one-off unit economics for a single product idea: revenue, platform and payment fees, per-order costs, net profit, margin, maximum ad spend per order excluding ads, and break-even price.",
-      inputSchema: {
-        price: z.number().min(0).describe("Selling price per order."),
-        currency: z
-          .enum(["CNY", "USD"])
-          .optional()
-          .default("CNY")
-          .describe("Currency code for display."),
-        orders: z.number().positive().optional().default(1).describe("Number of orders."),
-        platformFeePct: money("Platform commission as a percentage of revenue."),
-        paymentFeePct: money("Payment processing fee as a percentage of revenue."),
-        cogs: money("Product cost per order."),
-        freight: money("Freight cost per order."),
-        duty: money("Duty / tax cost per order."),
-        fulfillment: money("Fulfillment / dropship handling cost per order."),
-        storage: money("Storage cost per order."),
-        returns: money("Expected returns / refund cost per order."),
-        ads: money("Ad spend per order."),
-        other: money("Other variable cost per order."),
-      },
+      inputSchema: economicsFields,
       annotations: { readOnlyHint: true },
     },
     async (input) => jsonResult(calculateUnitEconomics(input)),
+  );
+
+  server.registerTool(
+    "compare_scenarios",
+    {
+      title: "Compare two unit-economics scenarios",
+      description:
+        "Run two unit-economics calculations and return both results plus deltas for net per order, margin, break-even price and maximum ad spend. Useful for rechecking after a fee, price, freight or ad change.",
+      inputSchema: {
+        base: economicsSchema.describe("Baseline scenario."),
+        scenario: economicsSchema.describe("Alternative scenario to compare."),
+      },
+      annotations: { readOnlyHint: true },
+    },
+    async ({ base, scenario }) =>
+      jsonResult(compareUnitEconomics(base, scenario)),
   );
 
   server.registerTool(

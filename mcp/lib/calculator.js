@@ -85,6 +85,53 @@ export function calculateUnitEconomics(input) {
   };
 }
 
+export function compareUnitEconomics(baseInput, scenarioInput) {
+  const base = calculateUnitEconomics(baseInput);
+  const scenario = calculateUnitEconomics(scenarioInput);
+
+  if (base.currency !== scenario.currency) {
+    throw new Error("base and scenario must use the same currency.");
+  }
+
+  const delta = {
+    netPerOrder: round2(scenario.netPerOrder - base.netPerOrder),
+    marginPct: round2(scenario.marginPct - base.marginPct),
+    breakEvenPrice:
+      base.breakEvenPrice === null || scenario.breakEvenPrice === null
+        ? null
+        : round2(scenario.breakEvenPrice - base.breakEvenPrice),
+    maxAdSpendPerOrder: round2(
+      scenario.maxAdSpendPerOrder - base.maxAdSpendPerOrder,
+    ),
+  };
+
+  const signed = (value) => `${value >= 0 ? "+" : ""}${round2(value)}`;
+  const change = {
+    from: base.verdict,
+    to: scenario.verdict,
+    changed: base.verdict !== scenario.verdict,
+  };
+
+  return {
+    currency: base.currency,
+    base,
+    scenario,
+    delta,
+    verdictChange: change,
+    summary: `情景对比：单笔结余 ${round2(base.netPerOrder)} → ${round2(
+      scenario.netPerOrder,
+    )} ${base.currency}（变化 ${signed(delta.netPerOrder)}）；结余率 ${round2(
+      base.marginPct,
+    )}% → ${round2(scenario.marginPct)}%（变化 ${signed(
+      delta.marginPct,
+    )} 个百分点）；盈亏平衡售价 ${
+      base.breakEvenPrice === null || scenario.breakEvenPrice === null
+        ? "不可计算"
+        : `${round2(base.breakEvenPrice)} → ${round2(scenario.breakEvenPrice)} ${base.currency}`
+    }；判定 ${base.verdict} → ${scenario.verdict}。`,
+  };
+}
+
 export const FIVE_QUESTIONS = [
   {
     id: "fundsWithdrawable",

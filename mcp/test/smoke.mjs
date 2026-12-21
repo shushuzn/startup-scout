@@ -25,6 +25,9 @@ const parse = (result) => JSON.parse(result.content[0].text);
 try {
   await client.connect(transport);
 
+  const instructions = client.getInstructions();
+  assert.match(instructions ?? "", /compare_scenarios/);
+
   const tools = (await client.listTools()).tools.map((tool) => tool.name);
   const expectedTools = [
     "list_pages",
@@ -37,6 +40,7 @@ try {
     "list_evidence",
     "get_evidence",
     "calculate_unit_economics",
+    "compare_scenarios",
     "screen_idea",
     "list_screening_questions",
   ];
@@ -73,6 +77,19 @@ try {
   assert.equal(calc.revenue, 100);
   assert.equal(calc.net, 40);
   assert.equal(calc.breakEvenPrice, 55.56);
+
+  const comparison = parse(
+    await client.callTool({
+      name: "compare_scenarios",
+      arguments: {
+        base: { price: 100, platformFeePct: 10, cogs: 30, freight: 20 },
+        scenario: { price: 90, platformFeePct: 10, cogs: 30, freight: 20 },
+      },
+    }),
+  );
+  assert.equal(comparison.base.netPerOrder, 40);
+  assert.equal(comparison.scenario.netPerOrder, 31);
+  assert.equal(comparison.delta.netPerOrder, -9);
 
   const evidence = parse(
     await client.callTool({ name: "list_evidence", arguments: {} }),

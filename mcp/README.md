@@ -1,6 +1,6 @@
 # startup-scout MCP
 
-成算 Reckoned / startup-scout 的本地 stdio MCP server。它直接读取仓库 `site/` 下的 8 个公开页面，不需要联网，也不写入任何文件。
+成算 Reckoned / startup-scout 的本地 stdio MCP server。它直接读取仓库 `site/` 下的 8 个公开页面与 `docs/证据/` 下的公开证据，不需要联网，也不写入任何文件。
 
 ## 安装与运行
 
@@ -10,7 +10,7 @@ npm install
 npm start
 ```
 
-`npm start` 启动 stdio 服务，供 MCP 客户端连接。服务默认读取 `../site`，可用环境变量 `STARTUP_SCOUT_SITE_DIR` 指向其他站点目录。
+`npm start` 启动 stdio 服务，供 MCP 客户端连接。服务默认读取 `../site`，可用环境变量 `STARTUP_SCOUT_SITE_DIR` 指向其他站点目录；公开证据固定读取仓库 `docs/证据/`。初始化时会返回一段使用指引，说明页面、证据、五问筛选、单笔测算与情景对比的调用顺序。
 
 ## 客户端配置
 
@@ -53,6 +53,7 @@ npm start
 | `list_evidence` | 列出 `docs/证据/` 下的公开证据记录，可按关键词与类型筛选 |
 | `get_evidence` | 读取单条证据的原话、来源链接、查阅日期与全文 |
 | `calculate_unit_economics` | 单笔测算：收入、平台与支付费率、各项成本、结余、结余率、不含广告的可承受广告上限与盈亏平衡售价 |
+| `compare_scenarios` | 情景对比：对两组参数分别测算，返回结余、结余率、盈亏平衡售价与广告上限的差值及判定变化 |
 | `screen_idea` | 按顺序执行五问筛选，返回首个未通过的问题 |
 | `list_screening_questions` | 列出五问的 id、顺序与标题 |
 

@@ -10,6 +10,7 @@ import { getEvidence, listEvidence } from "../lib/evidence.js";
 import {
   FIVE_QUESTIONS,
   calculateUnitEconomics,
+  compareUnitEconomics,
   screenIdea,
 } from "../lib/calculator.js";
 
@@ -151,6 +152,30 @@ test("calculates unit economics", () => {
   assert.ok(result.maxAdSpendPerOrder > 0);
   assert.equal(result.breakEvenPrice, 189.14);
   assert.throws(() => calculateUnitEconomics({ price: -1 }), /price/);
+});
+
+test("compares two scenarios with deltas", () => {
+  const base = {
+    price: 288,
+    platformFeePct: 15,
+    paymentFeePct: 2,
+    cogs: 39.99,
+    freight: 117,
+    ads: 0,
+  };
+  const scenario = { ...base, ads: 35 };
+  const result = compareUnitEconomics(base, scenario);
+  assert.equal(result.base.netPerOrder, 82.05);
+  assert.equal(result.scenario.netPerOrder, 47.05);
+  assert.equal(result.delta.netPerOrder, -35);
+  assert.equal(result.delta.marginPct, -12.15);
+  assert.equal(result.verdictChange.changed, false);
+  assert.match(result.summary, /情景对比/);
+
+  assert.throws(
+    () => compareUnitEconomics(base, { ...scenario, currency: "USD" }),
+    /same currency/,
+  );
 });
 
 test("screens ideas in order and stops at the first failure", () => {
