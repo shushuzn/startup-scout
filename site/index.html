@@ -43,20 +43,20 @@
     </div>
       <aside class="ticket" aria-label="Rejected sample">
         <div class="th"><span class="tk">Rejected sample · under-bed storage</span><span class="tpill">Rejected</span></div>
-        <div class="tr"><span>Price (two-piece set)</span><span class="tv">$39.99</span></div>
-        <div class="tr"><span>Platform fee 15%</span><span class="tv neg">−43 CNY</span></div>
-        <div class="tr"><span>Stock (two units)</span><span class="tv neg">−59–83 CNY</span></div>
+        <div class="tr"><span>Price (two-piece set)</span><span class="tv">$39.95</span></div>
+        <div class="tr"><span>Platform fee 15%</span><span class="tv neg">−40.2 CNY</span></div>
+        <div class="tr"><span>Stock (two units)</span><span class="tv neg">−75–120 CNY</span></div>
         <div class="tr"><span>Sea freight, duty paid to warehouse</span><span class="tv neg">−53–63 CNY</span></div>
-        <div class="tr"><span>Fulfilment per order</span><span class="tv neg">−64–67 CNY</span></div>
+        <div class="tr"><span>Fulfilment per order</span><span class="tv neg">−48–52 CNY</span></div>
         <div class="tr"><span>Storage and returns</span><span class="tv neg">−9 CNY</span></div>
-        <div class="tr"><span>Advertising (low estimate)</span><span class="tv neg">−35–45 CNY</span></div>
-        <div class="tot"><span>Net result</span><span class="tv neg">−17 to +25 CNY</span></div>
+        <div class="tr"><span>Advertising</span><span class="tv neg">−120–300 CNY</span></div>
+        <div class="tot"><span>Net result</span><span class="tv neg">−316.1 to −77.1 CNY</span></div>
 
       </aside>
     </div>
     <div class="proof">
       <div><div class="n">15%</div><div class="l">This percentage is the platform commission rate that Amazon applies to the relevant category, as published in its official 2026 fee schedule.</div></div>
-      <div><div class="n">117–130 CNY</div><div class="l">Freight and fulfilment together total 117–130 CNY, which is materially higher than the 59–83 CNY cost of the two units.</div></div>
+      <div><div class="n">101–115 CNY</div><div class="l">Freight and fulfilment together total 101–115 CNY, comparable to or higher than the 75–120 CNY cost of the two units.</div></div>
       <div><div class="n">A rejected idea</div><div class="l">When the arithmetic does not support proceeding, the brief explains the reason item by item and states a clear recommendation not to enter.</div></div>
     </div>
   </div>
@@ -154,20 +154,22 @@
         <div class="console-body">
           <pre class="mcp-panel is-active" data-mcp-panel="calc"><span class="c-dim">// calculate_unit_economics</span>
 {
-  "price": 288,
+  "price": 268.1,
   "platformFeePct": 15,
-  "paymentFeePct": 2,
-  "cogs": 39.99,
-  "freight": 117,
-  "ads": 35
+  "paymentFeePct": 0,
+  "cogs": 75,
+  "freight": 53,
+  "fulfillment": 48,
+  "storage": 9,
+  "ads": 120
 }
 
 <span class="c-dim">→</span> {
-  "netPerOrder": 47.05,
-  "marginPct": 16.34,
-  "maxAdSpendPerOrder": 82.05,
-  "breakEvenPrice": 231.31,
-  "verdict": "positive"
+  "netPerOrder": -77.11,
+  "marginPct": -28.76,
+  "maxAdSpendPerOrder": 42.89,
+  "breakEvenPrice": 358.82,
+  "verdict": "negative"
 }</pre>
           <pre class="mcp-panel" data-mcp-panel="compare"><span class="c-dim">// compare_scenarios</span>
 base:     { "price": 100, "platformFeePct": 10, "cogs": 30, "freight": 20 }
@@ -182,10 +184,10 @@ priceChanges: [-0.1, 0, 0.1]
 adChanges:    [0, 0.5]
 
 <span class="c-dim">→</span> net per order grid (CNY)
-price -10%   23.15    5.65
-price   0%   47.05   29.55
-price +10%   70.95   53.45
-best 70.95 · worst 5.65</pre>
+price -10%   -99.90  -159.90
+price   0%   -77.11  -137.11
+price +10%   -54.33  -114.33
+best -54.33 · worst -159.90</pre>
           <pre class="mcp-panel" data-mcp-panel="evidence"><span class="c-dim">// list_evidence</span>
 { "query": "床底" }
 

@@ -36,9 +36,9 @@ test("reads a page with text and rejects unknown ids", () => {
 });
 
 test("searches the site in Chinese and English", () => {
-  const zh = searchSite("五个问题");
+  const zh = searchSite("资金能否到账");
   assert.ok(zh.length > 0);
-  const en = searchSite("five questions");
+  const en = searchSite("can the funds be withdrawn");
   assert.ok(en.length > 0);
   assert.deepEqual(searchSite("   "), []);
 });
@@ -130,7 +130,7 @@ test("lists and reads public evidence records", () => {
 test("parses the rejected sample", () => {
   const sample = getSample("zh");
   assert.match(sample.verdict, /否决/);
-  assert.match(sample.netRange, /17 ~ \+25/);
+  assert.match(sample.netRange, /316\.1 ~ −77\.1|−316\.1 ~ −77\.1/);
   assert.ok(sample.rows.length >= 5);
   assert.ok(sample.reasons.length > 0);
   assert.ok(sample.facts.length > 0);
