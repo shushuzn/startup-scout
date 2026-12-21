@@ -3,7 +3,7 @@
 (function(){
 "use strict";
 
-var FX=6.7227, RATE=0.127, FIX_USD=0.40;
+var FX=6.71, RATE=0.127, FIX_USD=0.40;
 var ENDPOINT="https://text.pollinations.ai/openai";
 var MODEL="openai";
 var zh=(document.documentElement.getAttribute("lang")||"").toLowerCase().indexOf("zh")===0;
@@ -25,6 +25,8 @@ var T=zh?{
     ["退货率 / 当月未达成个案","10% / 2 次","当月应暂停销售并重新复盘"]
   ],
   rate:"上述结果尚未计入提现环节产生的损耗，实际到手金额通常约为销售额的 80–85%，而不是 100%。",
+  be:"盈亏平衡售价",
+  promoCap:"可承受推广与月租",
   ok:"通过",
   watch:"边际通过 · 需注意",
   no:"不通过",
@@ -63,6 +65,8 @@ var T=zh?{
     ["Return rate / unresolved cases in a month","10% / 2","sales should be paused for the month and reviewed again"]
   ],
   rate:"The calculation does not include losses arising at withdrawal, so actual proceeds are normally about 80–85% of sales rather than 100%.",
+  be:"Break-even price",
+  promoCap:"Max promo + rent",
   ok:"Passes",
   watch:"Marginal pass · warning",
   no:"Does not pass",
@@ -95,7 +99,10 @@ function model(){
   var p=num("rk-p",0), g=num("rk-g",0), s=num("rk-s",0), m=num("rk-m",0), r=num("rk-r",0);
   var fee=p*RATE+FIX_USD*FX;
   var left=p-g-s-fee-m-r;
+  var maxPromo=p-g-s-r-fee;
+  var be=(g+s+m+r+FIX_USD*FX)/(1-RATE);
   return {p:p,g:g,s:s,m:m,r:r,fee:fee,left:left,margin:p>0?left/p*100:0,
+          maxPromo:maxPromo,be:be,
           rr:num("rk-rr",0),dom:num("rk-dom",NaN)};
 }
 
@@ -144,6 +151,7 @@ function render(){
   for(var i=0;i<rows.length;i++)h+="<tr><td>"+rows[i][0]+"</td>"+both(rows[i][1])+"</tr>";
   h+='<tr class="total"><td>'+T.total+"</td>"+both(d.left)+"</tr></table>";
   h+='<p class="cap">'+(zh?"毛利率 ":"Margin ")+d.margin.toFixed(1)+"%。"+T.rate+"</p>";
+  h+='<p class="cap">'+T.be+" "+f2(d.be)+" "+T.cny+" · "+T.promoCap+" "+f2(d.maxPromo)+" "+T.cny+"</p>";
   h+='<div class="exit"><div class="k">'+(zh?"预定的止损线":"Stop lines (set in advance)")+'</div><ul>'+L.html+"</ul></div>";
   h+='<div class="verdict"><span class="pill '+t+'">'+name+'</span><p class="why">'+reason(d,L.hit)+"</p></div>";
   h+='<div class="rk-cta"><button type="button" class="btn" id="rk-ask">'+(asked?T.againBtn:T.askBtn)+'</button><span class="tip">'+(asked?T.askedNote:(zh?"免费，无需注册，不参与判定。":"Free, no registration required. It does not affect the verdict."))+"</span></div>";
