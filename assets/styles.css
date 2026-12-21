@@ -643,46 +643,6 @@ html[lang^="zh"] .pagenav .lbl{font-family:var(--sans);letter-spacing:.06em;text
   .page-head h1{margin-bottom:13px}
 }
 
-/* ---------- calculator ---------- */
-.form{display:grid;grid-template-columns:repeat(3,1fr);gap:17px;margin:0 0 30px}
-.field{display:flex;flex-direction:column;gap:7px}
-.field label{font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2)}
-html[lang^="zh"] .field label{font-family:var(--sans);font-size:12.5px;letter-spacing:.02em;text-transform:none}
-.field input{
-  font:16px/1.4 var(--sans);color:var(--ink);background:#fffef9;
-  padding:10px 13px;min-height:48px;border:1px solid var(--line2);border-bottom:2px solid var(--ink3);border-radius:var(--radius);
-  font-variant-numeric:tabular-nums;
-  box-shadow:inset 0 1px 2px rgba(20,32,27,.04);
-  transition:border-color .15s,box-shadow .15s,background .15s
-}
-.field input:hover{border-color:var(--ink3);border-bottom-color:var(--ink)}
-.field input:focus-visible{outline:none;border-color:var(--accent);border-bottom-color:var(--accent);background:#fff;box-shadow:0 0 0 3px rgba(13,90,65,.14)}
-.field input::placeholder{color:var(--ink3)}
-.field.opt label{color:var(--ink3);font-weight:500}
-.verdict{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:26px 0 0}
-.verdict .pill{flex:none;font-size:13px;padding:6px 13px}
-.verdict .why{margin:0;font-size:16px;color:var(--ink2);line-height:1.78;max-width:54ch}
-.rk-cta{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:24px 0 0}
-.tip{font-size:13.5px;color:var(--ink3);line-height:1.65;max-width:56ch}
-.model-wrap{margin:18px 0 0;font-size:15.5px;line-height:1.78;color:var(--ink);padding:18px 20px;background:#fffef9;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:2px;box-shadow:var(--shadow-sm)}
-.model-wrap:empty{display:none}
-.model-wrap .who{font-weight:800;color:var(--accent);margin-right:4px}
-.model-wrap .who::after{content:"—";margin-left:8px;color:var(--line2);font-weight:400}
-.model-wrap .tip{display:block;margin-top:7px}
-.model-wrap.busy{color:var(--ink3)}
-#rk-out > *{animation:fade-in .22s ease both}
-#rk-out .unit{margin:4px 0 22px}
-#rk-out .unit tr:hover td{background:transparent}
-@media(max-width:900px){.form{grid-template-columns:1fr 1fr}}
-@media(max-width:520px){
-  .form{grid-template-columns:1fr;gap:14px}
-  .verdict{gap:10px}
-  .verdict .why{font-size:15.5px}
-  .rk-cta{gap:12px}
-  .rk-cta .btn{flex:1 1 100%;justify-content:center}
-  .model-wrap{padding:16px}
-}
-
 /* ---------- system overview / MCP console ---------- */
 .hero-meta{display:flex;flex-wrap:wrap;gap:8px 10px;margin-top:26px;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:#a9c4b6}
 .hero-meta span{display:inline-flex;align-items:center;gap:6px;padding:5px 9px;border:1px solid rgba(246,242,231,.2);background:rgba(255,255,255,.04);border-radius:2px}
