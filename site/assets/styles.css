@@ -267,8 +267,10 @@ html[lang^="zh"] .tag{font-family:var(--sans);letter-spacing:.1em;text-transform
 .card .ic::after{content:"";display:block;width:22px;height:2px;background:var(--accent);margin-top:9px;margin-bottom:12px}
 .card .ti{font-family:var(--serif);font-weight:700;font-size:19px;line-height:1.3;margin-bottom:8px;letter-spacing:-.01em}
 .card .de{font-size:14.8px;color:var(--ink2);line-height:1.75}
+.cards.cols2{grid-template-columns:1fr 1fr}
+.mcp-note{font-size:14.8px;color:var(--ink3);line-height:1.75;margin:18px 0 0;max-width:72ch}
 @media(max-width:900px){.cards{grid-template-columns:1fr 1fr}}
-@media(max-width:520px){.cards{grid-template-columns:1fr;gap:16px}}
+@media(max-width:520px){.cards{grid-template-columns:1fr;gap:16px}.cards.cols2{grid-template-columns:1fr}}
 
 /* ---------- steps ---------- */
 .steps{display:grid;grid-template-columns:repeat(5,1fr);border-top:2px solid var(--ink);counter-reset:st}

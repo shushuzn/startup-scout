@@ -12,6 +12,7 @@ import {
 import { getPricing } from "./lib/pricing.js";
 import { getMethod } from "./lib/method.js";
 import { getSample } from "./lib/sample.js";
+import { getMcpPricing } from "./lib/mcp-pricing.js";
 import {
   FIVE_QUESTIONS,
   calculateUnitEconomics,
@@ -97,6 +98,18 @@ export function createServer() {
       annotations: { readOnlyHint: true },
     },
     async ({ query, limit }) => jsonResult({ query, results: searchSite(query, limit) }),
+  );
+
+  server.registerTool(
+    "get_mcp_pricing",
+    {
+      title: "Get MCP pricing",
+      description:
+        "Get the MCP billing models: monthly subscription and pay per call, with regular prices, included calls, overage, current effective price and promotion status.",
+      inputSchema: { lang: langSchema },
+      annotations: { readOnlyHint: true },
+    },
+    async ({ lang }) => jsonResult(getMcpPricing(lang)),
   );
 
   server.registerTool(
@@ -245,6 +258,16 @@ export function createServer() {
         mimeType: "application/json",
       },
       async (uri) => jsonResource(uri, getSample(lang)),
+    );
+    server.registerResource(
+      `mcp-pricing-${lang}`,
+      `startup-scout://mcp-pricing/${lang}`,
+      {
+        title: `MCP pricing (${lang})`,
+        description: "MCP billing models and current promotion.",
+        mimeType: "application/json",
+      },
+      async (uri) => jsonResource(uri, getMcpPricing(lang)),
     );
   }
 

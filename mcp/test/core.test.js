@@ -5,6 +5,7 @@ import { listPages, getPage, searchSite, PAGES } from "../lib/site.js";
 import { getPricing } from "../lib/pricing.js";
 import { getMethod } from "../lib/method.js";
 import { getSample } from "../lib/sample.js";
+import { getMcpPricing } from "../lib/mcp-pricing.js";
 import {
   FIVE_QUESTIONS,
   calculateUnitEconomics,
@@ -68,6 +69,33 @@ test("parses the five method questions in order", () => {
   );
   assert.match(zh.questions[0].title, /资金/);
   assert.equal(en.questions[0].title, "Can the funds be withdrawn?");
+});
+
+test("parses MCP pricing: monthly and usage models, currently free", () => {
+  const zh = getMcpPricing("zh");
+  const en = getMcpPricing("en");
+  for (const pricing of [zh, en]) {
+    assert.equal(pricing.status, "limited_time_free");
+    assert.equal(pricing.models.length, 2);
+    assert.deepEqual(
+      pricing.models.map((model) => model.id),
+      ["monthly", "usage"],
+    );
+    for (const model of pricing.models) {
+      assert.equal(model.currentPrice.CNY, 0);
+      assert.equal(model.currentPrice.USD, 0);
+    }
+  }
+  assert.equal(zh.models[0].regularPrice.CNY, 99);
+  assert.equal(zh.models[0].regularPrice.USD, 15);
+  assert.equal(zh.models[0].includedCalls, 3000);
+  assert.equal(zh.models[0].overagePerCall.CNY, 0.05);
+  assert.equal(zh.models[1].regularPrice.CNY, 0.05);
+  assert.equal(zh.models[1].regularPrice.USD, 0.01);
+  assert.equal(zh.models[1].includedCalls, null);
+  assert.equal(zh.models[1].overagePerCall, null);
+  assert.match(zh.heading, /限时免费/);
+  assert.throws(() => getMcpPricing("fr"), /Unsupported language/);
 });
 
 test("parses the rejected sample", () => {

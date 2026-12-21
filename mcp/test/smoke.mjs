@@ -31,6 +31,7 @@ try {
     "get_page",
     "search_site",
     "get_pricing",
+    "get_mcp_pricing",
     "get_method",
     "get_sample",
     "calculate_unit_economics",
@@ -48,6 +49,13 @@ try {
     await client.callTool({ name: "get_pricing", arguments: { lang: "zh" } }),
   );
   assert.equal(pricing.tiers.length, 3);
+
+  const mcpPricing = parse(
+    await client.callTool({ name: "get_mcp_pricing", arguments: { lang: "zh" } }),
+  );
+  assert.equal(mcpPricing.status, "limited_time_free");
+  assert.equal(mcpPricing.models.length, 2);
+  assert.equal(mcpPricing.models[0].currentPrice.CNY, 0);
 
   const calc = parse(
     await client.callTool({
@@ -80,11 +88,18 @@ try {
 
   const resources = (await client.listResources()).resources.map((r) => r.uri);
   assert.ok(resources.includes("startup-scout://pricing/zh"));
+  assert.ok(resources.includes("startup-scout://mcp-pricing/zh"));
   assert.ok(resources.includes("startup-scout://pages"));
 
   const resource = await client.readResource({ uri: "startup-scout://pricing/zh" });
   const pricingResource = JSON.parse(resource.contents[0].text);
   assert.equal(pricingResource.tiers.length, 3);
+
+  const mcpPricingResource = await client.readResource({
+    uri: "startup-scout://mcp-pricing/en",
+  });
+  const mcpPricingData = JSON.parse(mcpPricingResource.contents[0].text);
+  assert.equal(mcpPricingData.models.length, 2);
 
   const pageResource = await client.readResource({
     uri: "startup-scout://page/home_zh",

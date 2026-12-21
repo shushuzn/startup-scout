@@ -47,6 +47,7 @@ npm start
 | `get_page` | 按页面 id 读取一个页面的元信息与正文 |
 | `search_site` | 在 8 个页面中做关键词搜索，返回排序结果与摘要 |
 | `get_pricing` | 读取中文或英文价格页的档位、价格、计费方式与状态 |
+| `get_mcp_pricing` | 读取 MCP 的两种计费模式、原价、当前优惠价与状态 |
 | `get_method` | 读取五个问题的原文与顺序 |
 | `get_sample` | 读取被否决样本的测算表、结余区间、否决原因与公开事实 |
 | `calculate_unit_economics` | 单笔测算：收入、平台与支付费率、各项成本、结余、结余率与不含广告的可承受广告上限 |
@@ -57,12 +58,22 @@ npm start
 
 `calculate_unit_economics` 的金额与费率参数均为可选（默认 0），`price` 必填；`orders` 默认 1。`maxAdSpendPerOrder` 不含广告成本。
 
+## MCP 收费
+
+| 模式 | 原价 | 当前 |
+|---|---|---|
+| 按月订阅 | ¥99 / 月（$15 / 月），含每月 3,000 次工具调用，超出 ¥0.05 / 次（$0.01 / 次） | 限时免费 ¥0 / 月 |
+| 按量付费 | ¥0.05 / 次（$0.01 / 次），无月费 | 限时免费 ¥0 / 次 |
+
+当前为限时免费，尚未开通付款与自动扣费，全部工具可直接使用。上述信息同步展示在公开价格页的 MCP 区块，并由 `get_mcp_pricing` 与 `startup-scout://mcp-pricing/{zh,en}` 提供。
+
 ## 资源
 
 | URI | 内容 |
 |---|---|
 | `startup-scout://pages` | 页面列表 |
 | `startup-scout://pricing/zh`、`startup-scout://pricing/en` | 价格 |
+| `startup-scout://mcp-pricing/zh`、`startup-scout://mcp-pricing/en` | MCP 计费模式与当前优惠 |
 | `startup-scout://method/zh`、`startup-scout://method/en` | 五个问题 |
 | `startup-scout://sample/zh`、`startup-scout://sample/en` | 样本 |
 | `startup-scout://page/{id}` | 按页面 id 读取页面 |
