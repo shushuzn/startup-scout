@@ -63,12 +63,12 @@
   </div>
 </div>
 
-<section class="spec-strip" aria-label="System metrics">
+<section class="spec-strip" aria-label="System capabilities">
   <div class="wrap">
-    <div class="spec"><b>8</b><span>Public pages</span></div>
-    <div class="spec"><b>5</b><span>Evidence cards</span></div>
-    <div class="spec"><b>14</b><span>MCP tools</span></div>
-    <div class="spec"><b>3</b><span>Service tiers</span></div>
+    <div class="spec"><b>Open</b><span>Pages and sources</span></div>
+    <div class="spec"><b>Sourced</b><span>Quotes and dates</span></div>
+    <div class="spec"><b>Modelled</b><span>Unit and sensitivity</span></div>
+    <div class="spec"><b>Callable</b><span>Local MCP</span></div>
   </div>
 </section>
 
@@ -76,7 +76,7 @@
   <div class="wrap">
     <div class="tag">Calculator</div>
     <h2 class="h2">Enter the figures for a single order to see the net amount that remains.</h2>
-    <p class="lead">Please enter figures based on an actual order; the platform fee is calculated separately at 12.7% of the sale price plus $0.40 per order, and the resulting net amount must be positive. If any one of the three stop lines below is crossed, you should stop immediately, and a gross margin below 15% is treated only as a marginal pass; this 15% threshold is a criterion we set ourselves rather than a published industry rate.</p>
+    <p class="lead">Please enter figures based on an actual order; the platform fee is calculated separately at 12.7% of the sale price plus $0.40 per order, and the resulting net amount must be positive. If any of the stop lines below is crossed, you should stop immediately, and a gross margin below 15% is treated only as a marginal pass; this 15% threshold is a criterion we set ourselves rather than a published industry rate.</p>
     <form class="form" autocomplete="off">
       <div class="field"><label for="rk-p">Sale price per order (CNY)</label><input id="rk-p" inputmode="decimal" value="168"></div>
       <div class="field"><label for="rk-g">Goods and packaging (CNY)</label><input id="rk-g" inputmode="decimal" value="25"></div>
@@ -100,12 +100,12 @@
       <div class="node">
         <div class="no">01</div>
         <div class="nt">Public pages and evidence</div>
-        <div class="nd">Eight bilingual pages and five evidence cards, each keeping the original quote, source URL and fetch date.</div>
-        <div class="chips"><span>8 pages</span><span>5 evidence cards</span></div>
+        <div class="nd">Bilingual pages and public evidence cards, each keeping the original quote, source URL and fetch date.</div>
+        <div class="chips"><span>Bilingual</span><span>Evidence cards</span></div>
       </div>
       <div class="node">
         <div class="no">02</div>
-        <div class="nt">Five-question screen</div>
+        <div class="nt">Ordered screen</div>
         <div class="nd">Payout, commission coverage, demand source, development dependency and platform risk are checked in order; the first failure stops the process.</div>
         <div class="chips"><span>Fixed order</span><span>First failure</span></div>
       </div>
@@ -118,7 +118,7 @@
       <div class="node">
         <div class="no">04</div>
         <div class="nt">MCP and report output</div>
-        <div class="nd">Fourteen tools and ten resources cover pages, evidence, screening, calculation, comparison, sensitivity and pricing.</div>
+        <div class="nd">Covers pages, evidence, screening, calculation, comparison, sensitivity and pricing.</div>
         <div class="chips"><span>stdio</span><span>Read-only</span><span>Callable</span></div>
       </div>
     </div>
@@ -129,8 +129,8 @@
 <section class="pad" id="what">
   <div class="wrap">
     <div class="tag">Deliverables</div>
-    <h2 class="h2">Each idea receives one page that answers four questions.</h2>
-    <p class="lead">The complete brief takes about ten minutes to read, which is sufficient to support a decision, and any figure that cannot be verified is marked unverified.</p>
+    <h2 class="h2">Each idea receives one page that answers the key questions.</h2>
+    <p class="lead">The complete brief takes only a short time to read, which is sufficient to support a decision, and any figure that cannot be verified is marked unverified.</p>
     <div class="cards">
       <div class="card"><div class="ic">01</div><div class="ti">Upfront capital</div><div class="de">The report sets out how much capital is tied up in stock, samples and related subscriptions, how long that capital remains committed, and how much of it can be recovered if the goods do not sell.</div></div>
       <div class="card"><div class="ic">02</div><div class="ti">Payout amount and timing</div><div class="de">The report explains how much is deducted for platform fees, payment processing, withdrawal and currency conversion, and how many working days are normally required before funds become available.</div></div>
@@ -149,7 +149,7 @@
       <div>
         <div class="tag">MCP</div>
         <h2 class="h2">Bring the calculation, evidence and scenario analysis into your AI client.</h2>
-        <p class="lead">The Reckoned MCP server runs over local stdio, reads the public pages and evidence files directly and writes no user data. It exposes 14 tools and 10 resources covering pages, evidence, the five-question screen, unit economics, scenario comparison, sensitivity analysis and pricing.</p>
+        <p class="lead">The Reckoned MCP server runs over local stdio, reads the public pages and evidence files directly and writes no user data. It covers pages, evidence, screening, unit economics, scenario comparison, sensitivity analysis and pricing.</p>
         <ul class="mcp-list">
           <li><b>Read-only</b>: no inputs stored, no repository writes</li>
           <li><b>Auditable</b>: evidence cards keep quotes, links and fetch dates</li>
