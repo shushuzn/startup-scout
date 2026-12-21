@@ -1,0 +1,75 @@
+# startup-scout MCP
+
+成算 Reckoned / startup-scout 的本地 stdio MCP server。它直接读取仓库 `site/` 下的 8 个公开页面，不需要联网，也不写入任何文件。
+
+## 安装与运行
+
+```bash
+cd mcp
+npm install
+npm start
+```
+
+`npm start` 启动 stdio 服务，供 MCP 客户端连接。服务默认读取 `../site`，可用环境变量 `STARTUP_SCOUT_SITE_DIR` 指向其他站点目录。
+
+## 客户端配置
+
+将路径替换为本仓库的绝对路径：
+
+```json
+{
+  "mcpServers": {
+    "startup-scout": {
+      "command": "node",
+      "args": ["/absolute/path/to/startup-scout/mcp/server.js"]
+    }
+  }
+}
+```
+
+已全局安装或 `npm link` 后，也可以直接运行：
+
+```json
+{
+  "mcpServers": {
+    "startup-scout": {
+      "command": "startup-scout-mcp"
+    }
+  }
+}
+```
+
+## 工具
+
+| 工具 | 作用 |
+|---|---|
+| `list_pages` | 列出 8 个公开页面及标题、描述、URL |
+| `get_page` | 按页面 id 读取一个页面的元信息与正文 |
+| `search_site` | 在 8 个页面中做关键词搜索，返回排序结果与摘要 |
+| `get_pricing` | 读取中文或英文价格页的档位、价格、计费方式与状态 |
+| `get_method` | 读取五个问题的原文与顺序 |
+| `get_sample` | 读取被否决样本的测算表、结余区间、否决原因与公开事实 |
+| `calculate_unit_economics` | 单笔测算：收入、平台与支付费率、各项成本、结余、结余率与不含广告的可承受广告上限 |
+| `screen_idea` | 按顺序执行五问筛选，返回首个未通过的问题 |
+| `list_screening_questions` | 列出五问的 id、顺序与标题 |
+
+页面 id：`home`、`method`、`sample`、`pricing`、`home_zh`、`method_zh`、`sample_zh`、`pricing_zh`。
+
+`calculate_unit_economics` 的金额与费率参数均为可选（默认 0），`price` 必填；`orders` 默认 1。`maxAdSpendPerOrder` 不含广告成本。
+
+## 资源
+
+| URI | 内容 |
+|---|---|
+| `startup-scout://pages` | 页面列表 |
+| `startup-scout://pricing/zh`、`startup-scout://pricing/en` | 价格 |
+| `startup-scout://method/zh`、`startup-scout://method/en` | 五个问题 |
+| `startup-scout://sample/zh`、`startup-scout://sample/en` | 样本 |
+| `startup-scout://page/{id}` | 按页面 id 读取页面 |
+
+## 测试
+
+```bash
+npm test       # 解析与测算单元测试
+npm run smoke  # 通过 MCP SDK Client 连接 stdio server，检查工具与资源
+```

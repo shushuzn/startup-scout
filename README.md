@@ -29,12 +29,36 @@
 | 路径 | 是什么 |
 |---|---|
 | `site/` | 公开落地页：8 个页面、样式、脚本与二维码 |
+| `mcp/` | 本地 stdio MCP server：页面读取、搜索、价格、五问、样本与单笔测算 |
 | `docs/证据/` | 公开出处：床底收纳样本所用的公开事实与回款通路，附链接与查阅日期 |
+
+## MCP
+
+`mcp/` 提供本地 stdio MCP server，直接读取 `site/` 下的公开页面，无需联网。详见 [`mcp/README.md`](mcp/README.md)。
+
+```bash
+cd mcp
+npm install
+npm start
+```
+
+客户端配置：
+
+```json
+{
+  "mcpServers": {
+    "startup-scout": {
+      "command": "node",
+      "args": ["/absolute/path/to/startup-scout/mcp/server.js"]
+    }
+  }
+}
+```
 
 ## 价格
 
 | 档位 | 价格 |
 |---|---|
 | 免费月报 | ¥0 / 月 |
-| 单方向一页纸 | ¥99 / 份，首批限 5 份 |
-| 单方向深度评估 | ¥1,500 / 次，每季限 5 个 |
+| 单方向一页纸 | ¥99 / 份 |
+| 单方向深度评估 | ¥1,500 / 次 |

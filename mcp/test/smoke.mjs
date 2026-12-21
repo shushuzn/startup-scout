@@ -1,0 +1,110 @@
+import assert from "node:assert/strict";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+import { Client } from "@modelcontextprotocol/sdk/client/index.js";
+import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
+
+const here = path.dirname(fileURLToPath(import.meta.url));
+const mcpRoot = path.resolve(here, "..");
+
+const transport = new StdioClientTransport({
+  command: process.execPath,
+  args: [path.join(mcpRoot, "server.js")],
+  cwd: mcpRoot,
+  stderr: "pipe",
+});
+
+const client = new Client({
+  name: "startup-scout-smoke",
+  version: "0.0.0",
+});
+
+const parse = (result) => JSON.parse(result.content[0].text);
+
+try {
+  await client.connect(transport);
+
+  const tools = (await client.listTools()).tools.map((tool) => tool.name);
+  const expectedTools = [
+    "list_pages",
+    "get_page",
+    "search_site",
+    "get_pricing",
+    "get_method",
+    "get_sample",
+    "calculate_unit_economics",
+    "screen_idea",
+    "list_screening_questions",
+  ];
+  for (const name of expectedTools) {
+    assert.ok(tools.includes(name), `missing tool ${name}`);
+  }
+
+  const pages = parse(await client.callTool({ name: "list_pages", arguments: {} }));
+  assert.equal(pages.pages.length, 8);
+
+  const pricing = parse(
+    await client.callTool({ name: "get_pricing", arguments: { lang: "zh" } }),
+  );
+  assert.equal(pricing.tiers.length, 3);
+
+  const calc = parse(
+    await client.callTool({
+      name: "calculate_unit_economics",
+      arguments: {
+        price: 100,
+        platformFeePct: 10,
+        cogs: 30,
+        freight: 20,
+      },
+    }),
+  );
+  assert.equal(calc.revenue, 100);
+  assert.equal(calc.net, 40);
+
+  const screen = parse(
+    await client.callTool({
+      name: "screen_idea",
+      arguments: {
+        fundsWithdrawable: true,
+        priceCoversCommission: false,
+        demandFromPlatform: true,
+        noCustomDevelopment: true,
+        platformWontReplace: true,
+      },
+    }),
+  );
+  assert.equal(screen.verdict, "reject");
+  assert.equal(screen.firstFailure.order, 2);
+
+  const resources = (await client.listResources()).resources.map((r) => r.uri);
+  assert.ok(resources.includes("startup-scout://pricing/zh"));
+  assert.ok(resources.includes("startup-scout://pages"));
+
+  const resource = await client.readResource({ uri: "startup-scout://pricing/zh" });
+  const pricingResource = JSON.parse(resource.contents[0].text);
+  assert.equal(pricingResource.tiers.length, 3);
+
+  const pageResource = await client.readResource({
+    uri: "startup-scout://page/home_zh",
+  });
+  const page = JSON.parse(pageResource.contents[0].text);
+  assert.ok(page.text.length > 100);
+
+  console.log(
+    JSON.stringify(
+      {
+        ok: true,
+        tools: tools.length,
+        resources: resources.length,
+        pageCount: pages.pages.length,
+        calculatorNet: calc.net,
+      },
+      null,
+      2,
+    ),
+  );
+} finally {
+  await client.close();
+}

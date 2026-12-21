@@ -1,0 +1,137 @@
+const round2 = (value) => Math.round((value + Number.EPSILON) * 100) / 100;
+
+function num(value, fallback = 0) {
+  return Number.isFinite(value) ? value : fallback;
+}
+
+export function calculateUnitEconomics(input) {
+  const price = num(input.price, 0);
+  const orders = num(input.orders, 1);
+  const platformFeePct = num(input.platformFeePct, 0);
+  const paymentFeePct = num(input.paymentFeePct, 0);
+
+  const cogs = num(input.cogs, 0);
+  const freight = num(input.freight, 0);
+  const duty = num(input.duty, 0);
+  const fulfillment = num(input.fulfillment, 0);
+  const storage = num(input.storage, 0);
+  const returns = num(input.returns, 0);
+  const ads = num(input.ads, 0);
+  const other = num(input.other, 0);
+
+  if (price < 0 || orders <= 0) {
+    throw new Error("price must be >= 0 and orders must be > 0.");
+  }
+
+  const revenue = price * orders;
+  const platformFee = revenue * (platformFeePct / 100);
+  const paymentFee = revenue * (paymentFeePct / 100);
+  const fees = platformFee + paymentFee;
+
+  const fixedCostsPerOrder =
+    cogs + freight + duty + fulfillment + storage + returns + other;
+  const totalCosts =
+    fixedCostsPerOrder * orders + ads * orders;
+  const net = revenue - fees - totalCosts;
+  const netPerOrder = net / orders;
+  const marginPct = revenue === 0 ? 0 : (net / revenue) * 100;
+  const maxAdSpendPerOrder =
+    price -
+    price * (platformFeePct / 100) -
+    price * (paymentFeePct / 100) -
+    fixedCostsPerOrder;
+
+  const verdict = net > 0 ? "positive" : net === 0 ? "break_even" : "negative";
+
+  return {
+    currency: input.currency ?? "CNY",
+    orders: round2(orders),
+    price: round2(price),
+    revenue: round2(revenue),
+    fees: {
+      platformFeePct,
+      paymentFeePct,
+      platform: round2(platformFee),
+      payment: round2(paymentFee),
+      total: round2(fees),
+    },
+    costs: {
+      cogs: round2(cogs * orders),
+      freight: round2(freight * orders),
+      duty: round2(duty * orders),
+      fulfillment: round2(fulfillment * orders),
+      storage: round2(storage * orders),
+      returns: round2(returns * orders),
+      ads: round2(ads * orders),
+      other: round2(other * orders),
+      total: round2(totalCosts),
+    },
+    net: round2(net),
+    netPerOrder: round2(netPerOrder),
+    marginPct: round2(marginPct),
+    maxAdSpendPerOrder: round2(maxAdSpendPerOrder),
+    verdict,
+    summary: `单笔结余 ${round2(netPerOrder)} ${
+      input.currency ?? "CNY"
+    }；结余率 ${round2(marginPct)}%；不含广告的可承受广告上限 ${round2(
+      maxAdSpendPerOrder,
+    )} ${input.currency ?? "CNY"}。`,
+  };
+}
+
+export const FIVE_QUESTIONS = [
+  {
+    id: "fundsWithdrawable",
+    order: 1,
+    title: "资金能否到账",
+    question: "目标平台是否支持申请人所在地区的出款？",
+  },
+  {
+    id: "priceCoversCommission",
+    order: 2,
+    title: "定价能否覆盖佣金",
+    question: "扣除平台佣金与支付费用后，定价能否覆盖时间与交付成本？",
+  },
+  {
+    id: "demandFromPlatform",
+    order: 3,
+    title: "客户来源",
+    question: "需求是否来自平台自然流量或真实搜索，而不是粉丝或群发？",
+  },
+  {
+    id: "noCustomDevelopment",
+    order: 4,
+    title: "能否不依赖开发交付",
+    question: "现成工具与外包服务是否足以完成启动到交付？",
+  },
+  {
+    id: "platformWontReplace",
+    order: 5,
+    title: "平台是否会自行推出",
+    question: "平台自建同类功能的风险是否有明确的责任主体与应对？",
+  },
+];
+
+export function screenIdea(input) {
+  const results = FIVE_QUESTIONS.map((question) => {
+    const passed = Boolean(input[question.id]);
+    return {
+      order: question.order,
+      id: question.id,
+      title: question.title,
+      passed,
+    };
+  });
+  const firstFailure = results.find((result) => !result.passed) ?? null;
+
+  return {
+    passed: firstFailure === null,
+    verdict: firstFailure === null ? "pass" : "reject",
+    firstFailure,
+    results,
+    nextStep:
+      firstFailure === null
+        ? "五项均通过；进入单笔测算与证据核验。"
+        : `在第 ${firstFailure.order} 问「${firstFailure.title}」终止；先解决该项，再进入下一步。`,
+  };
+}

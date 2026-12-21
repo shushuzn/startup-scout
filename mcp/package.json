@@ -1,0 +1,31 @@
+{
+  "name": "@startup-scout/mcp",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local stdio MCP server exposing 成算 Reckoned / startup-scout public pages, pricing, method, sample, search and unit-economics calculators.",
+  "type": "module",
+  "main": "server.js",
+  "bin": {
+    "startup-scout-mcp": "server.js"
+  },
+  "files": [
+    "server.js",
+    "lib"
+  ],
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/*.test.js",
+    "smoke": "node test/smoke.mjs"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "startup-scout"
+  ],
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "cheerio": "^1.2.0",
+    "zod": "^4.6.7"
+  }
+}

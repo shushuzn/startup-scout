@@ -1,0 +1,108 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+
+import { listPages, getPage, searchSite, PAGES } from "../lib/site.js";
+import { getPricing } from "../lib/pricing.js";
+import { getMethod } from "../lib/method.js";
+import { getSample } from "../lib/sample.js";
+import {
+  FIVE_QUESTIONS,
+  calculateUnitEconomics,
+  screenIdea,
+} from "../lib/calculator.js";
+
+test("lists all eight public pages", () => {
+  const pages = listPages();
+  assert.equal(pages.length, 8);
+  assert.deepEqual(
+    pages.map((page) => page.id),
+    PAGES.map((page) => page.id),
+  );
+  for (const page of pages) {
+    assert.ok(page.title.length > 0);
+    assert.match(page.url, /^https:\/\/shushuzn\.github\.io\/startup-scout\//);
+  }
+});
+
+test("reads a page with text and rejects unknown ids", () => {
+  const page = getPage("home_zh");
+  assert.equal(page.lang, "zh");
+  assert.ok(page.text.length > 100);
+  assert.throws(() => getPage("nope"), /Unknown page/);
+});
+
+test("searches the site in Chinese and English", () => {
+  const zh = searchSite("五个问题");
+  assert.ok(zh.length > 0);
+  const en = searchSite("five questions");
+  assert.ok(en.length > 0);
+  assert.deepEqual(searchSite("   "), []);
+});
+
+test("parses pricing for both languages", () => {
+  const zh = getPricing("zh");
+  const en = getPricing("en");
+  assert.equal(zh.tiers.length, 3);
+  assert.equal(en.tiers.length, 3);
+  assert.deepEqual(
+    zh.tiers.map((tier) => tier.amount),
+    [0, 99, 1500],
+  );
+  assert.deepEqual(
+    en.tiers.map((tier) => tier.amount),
+    [0, 15, 220],
+  );
+  assert.equal(zh.tiers[0].currency, "CNY");
+  assert.equal(en.tiers[0].currency, "USD");
+  assert.throws(() => getPricing("fr"), /Unsupported language/);
+});
+
+test("parses the five method questions in order", () => {
+  const zh = getMethod("zh");
+  const en = getMethod("en");
+  assert.equal(zh.questions.length, 5);
+  assert.equal(en.questions.length, 5);
+  assert.deepEqual(
+    zh.questions.map((question) => question.order),
+    [1, 2, 3, 4, 5],
+  );
+  assert.match(zh.questions[0].title, /资金/);
+  assert.equal(en.questions[0].title, "Can the funds be withdrawn?");
+});
+
+test("parses the rejected sample", () => {
+  const sample = getSample("zh");
+  assert.match(sample.verdict, /否决/);
+  assert.match(sample.netRange, /17 ~ \+25/);
+  assert.ok(sample.rows.length >= 5);
+  assert.ok(sample.reasons.length > 0);
+  assert.ok(sample.facts.length > 0);
+});
+
+test("calculates unit economics", () => {
+  const result = calculateUnitEconomics({
+    price: 288,
+    platformFeePct: 15,
+    paymentFeePct: 2,
+    cogs: 39.99,
+    freight: 117,
+    ads: 0,
+  });
+  assert.equal(result.revenue, 288);
+  assert.equal(result.fees.platform, 43.2);
+  assert.equal(result.fees.payment, 5.76);
+  assert.equal(result.net, 82.05);
+  assert.equal(result.verdict, "positive");
+  assert.ok(result.maxAdSpendPerOrder > 0);
+  assert.throws(() => calculateUnitEconomics({ price: -1 }), /price/);
+});
+
+test("screens ideas in order and stops at the first failure", () => {
+  const all = Object.fromEntries(FIVE_QUESTIONS.map((q) => [q.id, true]));
+  assert.equal(screenIdea(all).verdict, "pass");
+
+  const rejected = screenIdea({ ...all, priceCoversCommission: false });
+  assert.equal(rejected.verdict, "reject");
+  assert.equal(rejected.firstFailure.order, 2);
+  assert.equal(rejected.firstFailure.id, "priceCoversCommission");
+});
