@@ -35,6 +35,12 @@
       <a class="btn ghost" href="#reckon">Run the numbers</a>
 
     </div>
+    <div class="hero-meta" aria-label="System overview">
+      <span><b>MCP v0.4.0</b> 14 tools · 10 resources</span>
+      <span>Read-only · local stdio</span>
+      <span>12 unit tests</span>
+    </div>
+
     </div>
       <aside class="ticket" aria-label="Rejected sample">
         <div class="th"><span class="tk">Rejected sample · under-bed storage</span><span class="tpill">Rejected</span></div>
@@ -57,6 +63,16 @@
   </div>
 </div>
 
+<section class="spec-strip" aria-label="System metrics">
+  <div class="wrap">
+    <div class="spec"><b>8</b><span>Public pages</span></div>
+    <div class="spec"><b>5</b><span>Evidence cards</span></div>
+    <div class="spec"><b>14</b><span>MCP tools</span></div>
+    <div class="spec"><b>10</b><span>MCP resources</span></div>
+    <div class="spec"><b>12</b><span>Unit tests</span></div>
+  </div>
+</section>
+
 <section class="pad on-card" id="reckon">
   <div class="wrap">
     <div class="tag">Calculator</div>
@@ -73,6 +89,41 @@
     </form>
     <div id="rk-out"></div>
 
+  </div>
+</section>
+
+<section class="pad" id="system">
+  <div class="wrap">
+    <div class="tag">System</div>
+    <h2 class="h2">Pages, evidence, screening, calculation and conclusion form one auditable chain.</h2>
+    <p class="lead">Every conclusion can be traced back to a public source and a fetch date. One shared standard powers the web calculator, the sample and the MCP server, so each step can be checked on its own.</p>
+    <div class="pipeline">
+      <div class="node">
+        <div class="no">01</div>
+        <div class="nt">Public pages and evidence</div>
+        <div class="nd">Eight bilingual pages and five evidence cards, each keeping the original quote, source URL and fetch date.</div>
+        <div class="chips"><span>8 pages</span><span>5 evidence cards</span></div>
+      </div>
+      <div class="node">
+        <div class="no">02</div>
+        <div class="nt">Five-question screen</div>
+        <div class="nd">Payout, commission coverage, demand source, development dependency and platform risk are checked in order; the first failure stops the process.</div>
+        <div class="chips"><span>Fixed order</span><span>First failure</span></div>
+      </div>
+      <div class="node">
+        <div class="no">03</div>
+        <div class="nt">Unit economics and sensitivity</div>
+        <div class="nd">Platform fees, freight, duty, fulfilment, storage, returns and ads are itemised, with break-even price and a scenario grid.</div>
+        <div class="chips"><span>Break-even</span><span>Scenario grid</span></div>
+      </div>
+      <div class="node">
+        <div class="no">04</div>
+        <div class="nt">MCP and report output</div>
+        <div class="nd">Fourteen tools and ten resources cover pages, evidence, screening, calculation, comparison, sensitivity and pricing.</div>
+        <div class="chips"><span>stdio</span><span>Read-only</span><span>Tested</span></div>
+      </div>
+    </div>
+    <div class="system-note"><span class="dot"></span>Read-only by design: the MCP server writes no user data and stores no inputs; every calculation runs locally.</div>
   </div>
 </section>
 
@@ -95,12 +146,77 @@
 
 <section class="pad on-card" id="mcp">
   <div class="wrap">
-    <div class="tag">MCP</div>
-    <h2 class="h2">Bring the calculation into your AI client, free for a limited time.</h2>
-    <p class="lead">The Reckoned MCP server reads the public pages and public evidence files on this site and exposes 13 tools covering pages, search, pricing, the five questions, the rejected sample, evidence, unit-economics calculation and scenario comparison. It works in MCP-capable clients; monthly subscription and pay-per-call pricing are both free for a limited time.</p>
-    <div class="cta">
-      <a class="btn" href="pricing.html#mcp">View MCP pricing</a>
-      <a class="btn ghost" href="https://github.com/shushuzn/startup-scout/tree/main/mcp">Setup guide</a>
+    <div class="mcp-grid">
+      <div>
+        <div class="tag">MCP</div>
+        <h2 class="h2">Bring the calculation, evidence and scenario analysis into your AI client.</h2>
+        <p class="lead">The Reckoned MCP server runs over local stdio, reads the public pages and evidence files directly and writes no user data. It exposes 14 tools and 10 resources covering pages, evidence, the five-question screen, unit economics, scenario comparison, sensitivity analysis and pricing.</p>
+        <ul class="mcp-list">
+          <li><b>Read-only</b>: no inputs stored, no repository writes</li>
+          <li><b>Auditable</b>: evidence cards keep quotes, links and fetch dates</li>
+          <li><b>Programmable</b>: stdio JSON-RPC for direct client calls</li>
+          <li><b>Tested</b>: 12 unit tests plus a stdio smoke test</li>
+        </ul>
+        <div class="cta">
+          <a class="btn" href="pricing.html#mcp">View MCP pricing</a>
+          <a class="btn ghost" href="https://github.com/shushuzn/startup-scout/tree/main/mcp">Setup guide</a>
+        </div>
+      </div>
+      <div class="console" aria-label="MCP call examples">
+        <div class="console-top">
+          <span class="dots"><i></i><i></i><i></i></span>
+          <div class="console-tabs" role="tablist">
+            <button type="button" class="mcp-tab is-active" data-mcp-tab="calc" role="tab" aria-selected="true">Calculate</button>
+            <button type="button" class="mcp-tab" data-mcp-tab="compare" role="tab" aria-selected="false">Compare</button>
+            <button type="button" class="mcp-tab" data-mcp-tab="sens" role="tab" aria-selected="false">Sensitivity</button>
+            <button type="button" class="mcp-tab" data-mcp-tab="evidence" role="tab" aria-selected="false">Evidence</button>
+          </div>
+        </div>
+        <div class="console-body">
+          <pre class="mcp-panel is-active" data-mcp-panel="calc"><span class="c-dim">// calculate_unit_economics</span>
+{
+  "price": 288,
+  "platformFeePct": 15,
+  "paymentFeePct": 2,
+  "cogs": 39.99,
+  "freight": 117,
+  "ads": 35
+}
+
+<span class="c-dim">→</span> {
+  "netPerOrder": 47.05,
+  "marginPct": 16.34,
+  "maxAdSpendPerOrder": 82.05,
+  "breakEvenPrice": 231.31,
+  "verdict": "positive"
+}</pre>
+          <pre class="mcp-panel" data-mcp-panel="compare"><span class="c-dim">// compare_scenarios</span>
+base:     { "price": 100, "platformFeePct": 10, "cogs": 30, "freight": 20 }
+scenario: { "price":  90, "platformFeePct": 10, "cogs": 30, "freight": 20 }
+
+<span class="c-dim">→</span> {
+  "delta": { "netPerOrder": -9, "marginPct": -5.56, "breakEvenPrice": 0, "maxAdSpendPerOrder": -9 },
+  "verdictChange": { "from": "positive", "to": "positive", "changed": false }
+}</pre>
+          <pre class="mcp-panel" data-mcp-panel="sens"><span class="c-dim">// sensitivity_analysis</span>
+priceChanges: [-0.1, 0, 0.1]
+adChanges:    [0, 0.5]
+
+<span class="c-dim">→</span> net per order grid (CNY)
+price -10%   23.15    5.65
+price   0%   47.05   29.55
+price +10%   70.95   53.45
+best 70.95 · worst 5.65</pre>
+          <pre class="mcp-panel" data-mcp-panel="evidence"><span class="c-dim">// list_evidence</span>
+{ "query": "床底" }
+
+<span class="c-dim">→</span> [
+  { "slug": "fact-05", "title": "床底收纳箱", "fetched": "2026-12-14" },
+  { "slug": "fact-07", "title": "床底收纳流量门槛", "fetched": "2026-12-14" }
+]</pre>
+        </div>
+        <div class="console-foot"><span>startup-scout</span><span>v0.4.0 · read-only · stdio</span></div>
+      </div>
     </div>
   </div>
 </section>
