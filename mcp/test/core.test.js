@@ -12,6 +12,7 @@ import {
   calculateUnitEconomics,
   compareUnitEconomics,
   screenIdea,
+  sensitivityAnalysis,
 } from "../lib/calculator.js";
 
 test("lists all eight public pages", () => {
@@ -176,6 +177,24 @@ test("compares two scenarios with deltas", () => {
     () => compareUnitEconomics(base, { ...scenario, currency: "USD" }),
     /same currency/,
   );
+});
+
+test("runs a price and ad sensitivity grid", () => {
+  const result = sensitivityAnalysis({
+    price: 288,
+    platformFeePct: 15,
+    paymentFeePct: 2,
+    cogs: 39.99,
+    freight: 117,
+    ads: 35,
+  });
+  assert.equal(result.rows.length, 3);
+  assert.equal(result.rows[0].cells.length, 2);
+  assert.equal(result.base.netPerOrder, 47.05);
+  assert.equal(result.best.netPerOrder, 70.95);
+  assert.equal(result.best.priceChange, 0.1);
+  assert.equal(result.worst.netPerOrder, 5.65);
+  assert.match(result.summary, /敏感性分析/);
 });
 
 test("screens ideas in order and stops at the first failure", () => {

@@ -19,12 +19,13 @@ import {
   calculateUnitEconomics,
   compareUnitEconomics,
   screenIdea,
+  sensitivityAnalysis,
 } from "./lib/calculator.js";
 
 const SERVER_NAME = "startup-scout";
-const SERVER_VERSION = "0.3.0";
+const SERVER_VERSION = "0.4.0";
 const SERVER_INSTRUCTIONS =
-  "成算 Reckoned public MCP. For factual claims, check the public pages (search_site, list_pages, get_page) and the public evidence records (list_evidence, get_evidence). Run the five-question screen in order with list_screening_questions then screen_idea; calculate one order with calculate_unit_economics and compare two scenarios with compare_scenarios. The server is read-only; both billing models are free for a limited time.";
+  "成算 Reckoned public MCP. For factual claims, check the public pages (search_site, list_pages, get_page) and the public evidence records (list_evidence, get_evidence). Run the five-question screen in order with list_screening_questions then screen_idea; calculate one order with calculate_unit_economics and compare two scenarios with compare_scenarios, and test price/ad ranges with sensitivity_analysis. The server is read-only; both billing models are free for a limited time.";
 
 const jsonResult = (data) => ({
   content: [{ type: "text", text: JSON.stringify(data, null, 2) }],
@@ -241,6 +242,34 @@ export function createServer() {
     },
     async ({ base, scenario }) =>
       jsonResult(compareUnitEconomics(base, scenario)),
+  );
+
+  server.registerTool(
+    "sensitivity_analysis",
+    {
+      title: "Sensitivity analysis",
+      description:
+        "Run a grid of unit-economics scenarios across relative price changes and relative ad-spend changes, returning net per order, margin and verdict for each cell, plus best and worst cases.",
+      inputSchema: {
+        ...economicsFields,
+        priceChanges: z
+          .array(z.number().min(-1).max(10))
+          .min(1)
+          .max(9)
+          .optional()
+          .default([-0.1, 0, 0.1])
+          .describe("Relative price changes, e.g. -0.1 for -10%."),
+        adChanges: z
+          .array(z.number().min(-1).max(20))
+          .min(1)
+          .max(9)
+          .optional()
+          .default([0, 0.5])
+          .describe("Relative ad-spend changes, e.g. 0.5 for +50%."),
+      },
+      annotations: { readOnlyHint: true },
+    },
+    async (input) => jsonResult(sensitivityAnalysis(input)),
   );
 
   server.registerTool(

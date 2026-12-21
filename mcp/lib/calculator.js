@@ -132,6 +132,70 @@ export function compareUnitEconomics(baseInput, scenarioInput) {
   };
 }
 
+export function sensitivityAnalysis(input) {
+  const priceChanges = input.priceChanges ?? [-0.1, 0, 0.1];
+  const adChanges = input.adChanges ?? [0, 0.5];
+  if (!Array.isArray(priceChanges) || priceChanges.length === 0) {
+    throw new Error("priceChanges must be a non-empty array.");
+  }
+  if (!Array.isArray(adChanges) || adChanges.length === 0) {
+    throw new Error("adChanges must be a non-empty array.");
+  }
+
+  const base = calculateUnitEconomics(input);
+  const baseAds = num(input.ads, 0);
+
+  const rows = priceChanges.map((priceChange) => {
+    const price = base.price * (1 + priceChange);
+    const cells = adChanges.map((adChange) => {
+      const ads = baseAds * (1 + adChange);
+      const result = calculateUnitEconomics({ ...input, price, ads });
+      return {
+        adChange: round2(adChange),
+        ads: round2(ads),
+        netPerOrder: result.netPerOrder,
+        marginPct: result.marginPct,
+        verdict: result.verdict,
+      };
+    });
+    return {
+      priceChange: round2(priceChange),
+      price: round2(price),
+      cells,
+    };
+  });
+
+  const flat = rows.flatMap((row) =>
+    row.cells.map((cell) => ({
+      priceChange: row.priceChange,
+      price: row.price,
+      ...cell,
+    })),
+  );
+  const best = flat.reduce((a, b) =>
+    b.netPerOrder > a.netPerOrder ? b : a,
+  );
+  const worst = flat.reduce((a, b) =>
+    b.netPerOrder < a.netPerOrder ? b : a,
+  );
+
+  return {
+    currency: base.currency,
+    base,
+    priceChanges: priceChanges.map(round2),
+    adChanges: adChanges.map(round2),
+    rows,
+    best,
+    worst,
+    summary: `敏感性分析：共 ${flat.length} 个情景，单笔结余区间 ${worst.netPerOrder} 至 ${best.netPerOrder} ${base.currency}；最好情景为售价变化 ${signedPct(best.priceChange)}、广告变化 ${signedPct(best.adChange)}；最差情景为售价变化 ${signedPct(worst.priceChange)}、广告变化 ${signedPct(worst.adChange)}；基准单笔结余 ${base.netPerOrder} ${base.currency}。`,
+  };
+}
+
+function signedPct(value) {
+  const pct = Math.round((value ?? 0) * 10000) / 100;
+  return `${pct >= 0 ? "+" : ""}${pct}%`;
+}
+
 export const FIVE_QUESTIONS = [
   {
     id: "fundsWithdrawable",

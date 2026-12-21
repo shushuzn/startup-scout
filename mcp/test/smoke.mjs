@@ -41,6 +41,7 @@ try {
     "get_evidence",
     "calculate_unit_economics",
     "compare_scenarios",
+    "sensitivity_analysis",
     "screen_idea",
     "list_screening_questions",
   ];
@@ -90,6 +91,22 @@ try {
   assert.equal(comparison.base.netPerOrder, 40);
   assert.equal(comparison.scenario.netPerOrder, 31);
   assert.equal(comparison.delta.netPerOrder, -9);
+
+  const sensitivity = parse(
+    await client.callTool({
+      name: "sensitivity_analysis",
+      arguments: {
+        price: 100,
+        platformFeePct: 10,
+        cogs: 30,
+        freight: 20,
+        priceChanges: [-0.1, 0, 0.1],
+        adChanges: [0],
+      },
+    }),
+  );
+  assert.equal(sensitivity.rows.length, 3);
+  assert.equal(sensitivity.base.netPerOrder, 40);
 
   const evidence = parse(
     await client.callTool({ name: "list_evidence", arguments: {} }),

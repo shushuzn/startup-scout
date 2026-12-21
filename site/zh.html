@@ -35,6 +35,12 @@
       <a class="btn ghost" href="#reckon">开始测算</a>
 
     </div>
+    <div class="hero-meta" aria-label="系统概况">
+      <span><b>MCP v0.4.0</b> 14 个工具 · 10 个资源</span>
+      <span>只读 · 本地 stdio</span>
+      <span>12 项单元测试</span>
+    </div>
+
     </div>
       <aside class="ticket" aria-label="否决样本">
         <div class="th"><span class="tk">否决样本 · 亚马逊床底收纳箱</span><span class="tpill">否决</span></div>
@@ -57,6 +63,16 @@
   </div>
 </div>
 
+<section class="spec-strip" aria-label="系统指标">
+  <div class="wrap">
+    <div class="spec"><b>8</b><span>中英文页面</span></div>
+    <div class="spec"><b>5</b><span>公开证据卡</span></div>
+    <div class="spec"><b>14</b><span>MCP 工具</span></div>
+    <div class="spec"><b>10</b><span>MCP 资源</span></div>
+    <div class="spec"><b>12</b><span>单元测试</span></div>
+  </div>
+</section>
+
 <section class="pad on-card" id="reckon">
   <div class="wrap">
     <div class="tag">测算工具</div>
@@ -73,6 +89,41 @@
     </form>
     <div id="rk-out"></div>
 
+  </div>
+</section>
+
+<section class="pad" id="system">
+  <div class="wrap">
+    <div class="tag">系统</div>
+    <h2 class="h2">页面、证据、筛选、测算与结论，串成一条可复核链路。</h2>
+    <p class="lead">每个结论都能回溯到公开出处与查阅日期；同一套口径同时供网页测算器、样本与 MCP 使用，任意一环都可以单独核对。</p>
+    <div class="pipeline">
+      <div class="node">
+        <div class="no">01</div>
+        <div class="nt">公开页面与证据</div>
+        <div class="nd">中英文 8 个页面与 5 张证据卡，保留原话、来源链接与抓取日期。</div>
+        <div class="chips"><span>8 页面</span><span>5 证据卡</span></div>
+      </div>
+      <div class="node">
+        <div class="no">02</div>
+        <div class="nt">五问顺序筛选</div>
+        <div class="nd">资金到账、佣金覆盖、客户来源、开发依赖与平台自建，任一项不通过即终止。</div>
+        <div class="chips"><span>固定顺序</span><span>首个失败点</span></div>
+      </div>
+      <div class="node">
+        <div class="no">03</div>
+        <div class="nt">单笔测算与敏感性</div>
+        <div class="nd">佣金、运费、关税、代发、仓储、退货与广告逐项入表，输出盈亏平衡售价与情景网格。</div>
+        <div class="chips"><span>盈亏平衡</span><span>情景网格</span></div>
+      </div>
+      <div class="node">
+        <div class="no">04</div>
+        <div class="nt">MCP 与报告输出</div>
+        <div class="nd">14 个工具与 10 个资源，覆盖页面、证据、筛选、测算、对比、敏感性与计费查询。</div>
+        <div class="chips"><span>stdio</span><span>只读</span><span>可测试</span></div>
+      </div>
+    </div>
+    <div class="system-note"><span class="dot"></span>只读运行：MCP 不写入用户数据，不保存输入；所有测算在本地完成。</div>
   </div>
 </section>
 
@@ -95,12 +146,77 @@
 
 <section class="pad on-card" id="mcp">
   <div class="wrap">
-    <div class="tag">MCP</div>
-    <h2 class="h2">把单笔核算接入 AI 客户端，目前限时免费。</h2>
-    <p class="lead">成算 MCP 直接读取本站公开页面与公开证据文件，提供页面读取、全文搜索、价格、五个问题、否决样本、公开证据、单笔测算与情景对比等 13 个工具。可在支持 MCP 的客户端中调用；按月订阅与按量付费两种模式目前均限时免费。</p>
-    <div class="cta">
-      <a class="btn" href="zh-pricing.html#mcp">查看 MCP 计费</a>
-      <a class="btn ghost" href="https://github.com/shushuzn/startup-scout/tree/main/mcp">查看接入说明</a>
+    <div class="mcp-grid">
+      <div>
+        <div class="tag">MCP</div>
+        <h2 class="h2">把核算、证据与情景分析接入 AI 客户端。</h2>
+        <p class="lead">成算 MCP 以本地 stdio 运行，直接读取公开页面与证据文件，不写入用户数据。当前提供 14 个工具与 10 个资源，覆盖页面、证据、五问筛选、单笔测算、情景对比、敏感性分析与计费查询。</p>
+        <ul class="mcp-list">
+          <li><b>只读</b>：不保存输入，不修改仓库</li>
+          <li><b>可复核</b>：证据卡保留原话、链接与查阅日期</li>
+          <li><b>可编程</b>：stdio JSON-RPC，客户端直接调用</li>
+          <li><b>可测试</b>：12 项单元测试与 stdio 冒烟测试</li>
+        </ul>
+        <div class="cta">
+          <a class="btn" href="zh-pricing.html#mcp">查看 MCP 计费</a>
+          <a class="btn ghost" href="https://github.com/shushuzn/startup-scout/tree/main/mcp">查看接入说明</a>
+        </div>
+      </div>
+      <div class="console" aria-label="MCP 调用示例">
+        <div class="console-top">
+          <span class="dots"><i></i><i></i><i></i></span>
+          <div class="console-tabs" role="tablist">
+            <button type="button" class="mcp-tab is-active" data-mcp-tab="calc" role="tab" aria-selected="true">测算</button>
+            <button type="button" class="mcp-tab" data-mcp-tab="compare" role="tab" aria-selected="false">对比</button>
+            <button type="button" class="mcp-tab" data-mcp-tab="sens" role="tab" aria-selected="false">敏感性</button>
+            <button type="button" class="mcp-tab" data-mcp-tab="evidence" role="tab" aria-selected="false">证据</button>
+          </div>
+        </div>
+        <div class="console-body">
+          <pre class="mcp-panel is-active" data-mcp-panel="calc"><span class="c-dim">// calculate_unit_economics</span>
+{
+  "price": 288,
+  "platformFeePct": 15,
+  "paymentFeePct": 2,
+  "cogs": 39.99,
+  "freight": 117,
+  "ads": 35
+}
+
+<span class="c-dim">→</span> {
+  "netPerOrder": 47.05,
+  "marginPct": 16.34,
+  "maxAdSpendPerOrder": 82.05,
+  "breakEvenPrice": 231.31,
+  "verdict": "positive"
+}</pre>
+          <pre class="mcp-panel" data-mcp-panel="compare"><span class="c-dim">// compare_scenarios</span>
+base:     { "price": 100, "platformFeePct": 10, "cogs": 30, "freight": 20 }
+scenario: { "price":  90, "platformFeePct": 10, "cogs": 30, "freight": 20 }
+
+<span class="c-dim">→</span> {
+  "delta": { "netPerOrder": -9, "marginPct": -5.56, "breakEvenPrice": 0, "maxAdSpendPerOrder": -9 },
+  "verdictChange": { "from": "positive", "to": "positive", "changed": false }
+}</pre>
+          <pre class="mcp-panel" data-mcp-panel="sens"><span class="c-dim">// sensitivity_analysis</span>
+priceChanges: [-0.1, 0, 0.1]
+adChanges:    [0, 0.5]
+
+<span class="c-dim">→</span> 单笔结余网格（CNY）
+售价 -10%   23.15    5.65
+售价   0%   47.05   29.55
+售价 +10%   70.95   53.45
+best 70.95 · worst 5.65</pre>
+          <pre class="mcp-panel" data-mcp-panel="evidence"><span class="c-dim">// list_evidence</span>
+{ "query": "床底" }
+
+<span class="c-dim">→</span> [
+  { "slug": "fact-05", "title": "床底收纳箱", "fetched": "2026-12-14" },
+  { "slug": "fact-07", "title": "床底收纳流量门槛", "fetched": "2026-12-14" }
+]</pre>
+        </div>
+        <div class="console-foot"><span>startup-scout</span><span>v0.4.0 · read-only · stdio</span></div>
+      </div>
     </div>
   </div>
 </section>
