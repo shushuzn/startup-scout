@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: startup-scout-mcp
+    runtime: node
+    plan: free
+    buildCommand: cd mcp && npm ci --omit=dev
+    startCommand: cd mcp && node http-server.js
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: 22.14.0
+      - key: MCP_FREE_LIMIT_PER_MINUTE
+        value: 120
+      - key: MCP_API_KEYS
+        sync: false

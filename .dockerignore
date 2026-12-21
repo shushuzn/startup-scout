@@ -1,0 +1,7 @@
+.git
+.github
+mcp/node_modules
+mcp/test
+*.pdf
+*.docx
+/node_modules

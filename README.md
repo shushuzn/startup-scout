@@ -21,7 +21,7 @@
 
 ## 联系与付款
 
-- 免费月报：国内通过微信公众号发布；国外通过 Substack 发布。链接将在注册完成后更新。
+- 复盘月报：国内通过微信公众号发布；国外通过 Substack 发布。链接将在注册完成后更新。
 - 付费下单：国内通过爱发电，支持微信支付与支付宝；国外渠道将在注册完成后更新。
 
 ## 目录
@@ -30,44 +30,48 @@
 |---|---|
 | `site/` | 公开落地页：8 个页面、样式、脚本与二维码 |
 | `docs/证据/` | 公开证据卡：事实与通路来源、口径与更新时间 |
-| `mcp/` | 本地 stdio MCP server：页面读取、搜索、价格、五问、样本、公开证据、单笔测算、情景对比、敏感性分析与五问筛选 |
+| `mcp/` | 云端 Remote MCP server（Streamable HTTP，保留本地 stdio 调试）：页面读取、搜索、价格、五问、样本、公开证据、单笔测算、情景对比、敏感性分析与五问筛选 |
+| `Dockerfile`、`render.yaml` | 云端部署配置 |
 
 ## MCP
 
-`mcp/` 提供本地 stdio MCP server，直接读取 `site/` 下的公开页面与 `docs/证据/` 下的证据文件，无需联网。详见 [`mcp/README.md`](mcp/README.md)。
+`mcp/` 提供云端 Remote MCP server（Streamable HTTP），只读读取 `site/` 下的公开页面与 `docs/证据/` 下的证据文件，不写入用户数据；同时保留本地 stdio 作为开发调试入口。当前档位为免费版。详见 [`mcp/README.md`](mcp/README.md)。
 
 ```bash
 cd mcp
 npm install
-npm start
+npm run start:http   # 云端端点：POST /mcp，GET /health；默认端口 8080
+npm start            # 本地 stdio 调试
 ```
 
-客户端配置：
+远程客户端配置（将域名替换为实际部署后的地址）：
 
 ```json
 {
   "mcpServers": {
     "startup-scout": {
-      "command": "node",
-      "args": ["/absolute/path/to/startup-scout/mcp/server.js"]
+      "type": "http",
+      "url": "https://YOUR_DEPLOYED_DOMAIN/mcp"
     }
   }
 }
 ```
 
+启用 API Key 后添加 `"headers": {"Authorization": "Bearer YOUR_API_KEY"}`。部署可使用仓库根目录的 `Dockerfile` 或 `render.yaml`；`MCP_API_KEYS` 与 `MCP_FREE_LIMIT_PER_MINUTE` 通过环境变量配置。
+
 ### MCP 收费
 
 | 模式 | 原价 | 当前 |
 |---|---|---|
-| 按月订阅 | ¥99 / 月（$15 / 月），含每月 3,000 次工具调用，超出 ¥0.05 / 次（$0.01 / 次） | 限时免费 ¥0 / 月 |
-| 按量付费 | ¥0.05 / 次（$0.01 / 次），无月费 | 限时免费 ¥0 / 次 |
+| 按月订阅 | ¥99 / 月（$15 / 月），含每月 3,000 次工具调用，超出 ¥0.05 / 次（$0.01 / 次） | 免费版 ¥0 / 月 |
+| 按量付费 | ¥0.05 / 次（$0.01 / 次），无月费 | 免费版 ¥0 / 次 |
 
-当前尚未开通付款与自动扣费；价格同时展示在公开价格页的 MCP 区块。
+当前为免费版，尚未开通付款与自动扣费，全部工具可直接使用；免费版按 IP 每分钟限流。付费版将按上述订阅或按量方式计费。价格同时展示在公开价格页的 MCP 区块。
 
 ## 价格
 
 | 档位 | 价格 |
 |---|---|
-| 免费月报 | ¥0 / 月 |
-| 单方向一页纸 | ¥99 / 份 |
-| 单方向深度评估 | ¥1,500 / 次 |
+| 复盘月报 | ¥0 / 月 |
+| 先手简报 | ¥99 / 份 |
+| 定局报告 | ¥1,500 / 次 |

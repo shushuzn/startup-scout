@@ -60,7 +60,7 @@ try {
   const mcpPricing = parse(
     await client.callTool({ name: "get_mcp_pricing", arguments: { lang: "zh" } }),
   );
-  assert.equal(mcpPricing.status, "limited_time_free");
+  assert.equal(mcpPricing.status, "free");
   assert.equal(mcpPricing.models.length, 2);
   assert.equal(mcpPricing.models[0].currentPrice.CNY, 0);
 

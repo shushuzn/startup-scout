@@ -1,8 +1,8 @@
 {
   "name": "@startup-scout/mcp",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "private": true,
-  "description": "Local stdio MCP server exposing 成算 Reckoned / startup-scout public pages, evidence, pricing, method, sample, search, unit-economics, scenario and sensitivity tools.",
+  "description": "Remote Streamable HTTP + local stdio MCP server exposing 成算 Reckoned / startup-scout public pages, evidence, pricing, method, sample, search, unit-economics, scenario and sensitivity tools.",
   "type": "module",
   "main": "server.js",
   "bin": {
@@ -10,12 +10,15 @@
   },
   "files": [
     "server.js",
+    "http-server.js",
     "lib"
   ],
   "scripts": {
     "start": "node server.js",
     "test": "node --test test/*.test.js",
-    "smoke": "node test/smoke.mjs"
+    "smoke": "node test/smoke.mjs",
+    "start:http": "node http-server.js",
+    "test:http": "node --test test/http.test.js"
   },
   "keywords": [
     "mcp",

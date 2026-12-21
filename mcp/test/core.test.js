@@ -78,7 +78,7 @@ test("parses MCP pricing: monthly and usage models, currently free", () => {
   const zh = getMcpPricing("zh");
   const en = getMcpPricing("en");
   for (const pricing of [zh, en]) {
-    assert.equal(pricing.status, "limited_time_free");
+    assert.equal(pricing.status, "free");
     assert.equal(pricing.models.length, 2);
     assert.deepEqual(
       pricing.models.map((model) => model.id),
@@ -97,7 +97,9 @@ test("parses MCP pricing: monthly and usage models, currently free", () => {
   assert.equal(zh.models[1].regularPrice.USD, 0.01);
   assert.equal(zh.models[1].includedCalls, null);
   assert.equal(zh.models[1].overagePerCall, null);
-  assert.match(zh.heading, /限时免费/);
+  assert.match(zh.heading, /免费版/);
+  assert.equal(zh.statusLabel, "免费版");
+  assert.equal(en.statusLabel, "Free tier");
   assert.throws(() => getMcpPricing("fr"), /Unsupported language/);
 });
 
