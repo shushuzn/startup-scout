@@ -34,6 +34,8 @@ try {
     "get_mcp_pricing",
     "get_method",
     "get_sample",
+    "list_evidence",
+    "get_evidence",
     "calculate_unit_economics",
     "screen_idea",
     "list_screening_questions",
@@ -70,6 +72,18 @@ try {
   );
   assert.equal(calc.revenue, 100);
   assert.equal(calc.net, 40);
+  assert.equal(calc.breakEvenPrice, 55.56);
+
+  const evidence = parse(
+    await client.callTool({ name: "list_evidence", arguments: {} }),
+  );
+  assert.equal(evidence.count, 5);
+
+  const fact = parse(
+    await client.callTool({ name: "get_evidence", arguments: { id: "fact-06" } }),
+  );
+  assert.equal(fact.slug, "fact-06");
+  assert.match(fact.quote, /6\.97/);
 
   const screen = parse(
     await client.callTool({
@@ -90,6 +104,7 @@ try {
   assert.ok(resources.includes("startup-scout://pricing/zh"));
   assert.ok(resources.includes("startup-scout://mcp-pricing/zh"));
   assert.ok(resources.includes("startup-scout://pages"));
+  assert.ok(resources.includes("startup-scout://evidence"));
 
   const resource = await client.readResource({ uri: "startup-scout://pricing/zh" });
   const pricingResource = JSON.parse(resource.contents[0].text);
@@ -106,6 +121,12 @@ try {
   });
   const page = JSON.parse(pageResource.contents[0].text);
   assert.ok(page.text.length > 100);
+
+  const evidenceResource = await client.readResource({
+    uri: "startup-scout://evidence/fact-06",
+  });
+  const evidenceData = JSON.parse(evidenceResource.contents[0].text);
+  assert.equal(evidenceData.slug, "fact-06");
 
   console.log(
     JSON.stringify(

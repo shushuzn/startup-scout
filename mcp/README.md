@@ -50,7 +50,9 @@ npm start
 | `get_mcp_pricing` | 读取 MCP 的两种计费模式、原价、当前优惠价与状态 |
 | `get_method` | 读取五个问题的原文与顺序 |
 | `get_sample` | 读取被否决样本的测算表、结余区间、否决原因与公开事实 |
-| `calculate_unit_economics` | 单笔测算：收入、平台与支付费率、各项成本、结余、结余率与不含广告的可承受广告上限 |
+| `list_evidence` | 列出 `docs/证据/` 下的公开证据记录，可按关键词与类型筛选 |
+| `get_evidence` | 读取单条证据的原话、来源链接、查阅日期与全文 |
+| `calculate_unit_economics` | 单笔测算：收入、平台与支付费率、各项成本、结余、结余率、不含广告的可承受广告上限与盈亏平衡售价 |
 | `screen_idea` | 按顺序执行五问筛选，返回首个未通过的问题 |
 | `list_screening_questions` | 列出五问的 id、顺序与标题 |
 
@@ -76,6 +78,8 @@ npm start
 | `startup-scout://mcp-pricing/zh`、`startup-scout://mcp-pricing/en` | MCP 计费模式与当前优惠 |
 | `startup-scout://method/zh`、`startup-scout://method/en` | 五个问题 |
 | `startup-scout://sample/zh`、`startup-scout://sample/en` | 样本 |
+| `startup-scout://evidence` | 公开证据索引 |
+| `startup-scout://evidence/{id}` | 按证据 slug 读取单条证据，如 `fact-06`、`channel-04` |
 | `startup-scout://page/{id}` | 按页面 id 读取页面 |
 
 ## 测试

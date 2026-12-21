@@ -13,6 +13,7 @@ import { getPricing } from "./lib/pricing.js";
 import { getMethod } from "./lib/method.js";
 import { getSample } from "./lib/sample.js";
 import { getMcpPricing } from "./lib/mcp-pricing.js";
+import { getEvidence, listEvidence } from "./lib/evidence.js";
 import {
   FIVE_QUESTIONS,
   calculateUnitEconomics,
@@ -20,7 +21,7 @@ import {
 } from "./lib/calculator.js";
 
 const SERVER_NAME = "startup-scout";
-const SERVER_VERSION = "0.1.0";
+const SERVER_VERSION = "0.2.0";
 
 const jsonResult = (data) => ({
   content: [{ type: "text", text: JSON.stringify(data, null, 2) }],
@@ -137,6 +138,44 @@ export function createServer() {
   );
 
   server.registerTool(
+    "list_evidence",
+    {
+      title: "List public evidence records",
+      description:
+        "List the public evidence records under docs/证据 with ids, titles, kinds, tiers, source URLs, fetch dates and quotes. Optional keyword and kind filters.",
+      inputSchema: {
+        query: z.string().optional().describe("Optional keyword filter."),
+        kind: z
+          .enum(["buyer", "fact", "channel"])
+          .optional()
+          .describe("Optional kind filter."),
+      },
+      annotations: { readOnlyHint: true },
+    },
+    async ({ query, kind }) => {
+      const evidence = listEvidence({ query, kind });
+      return jsonResult({ count: evidence.length, evidence });
+    },
+  );
+
+  server.registerTool(
+    "get_evidence",
+    {
+      title: "Read a public evidence record",
+      description:
+        "Read one public evidence record, including the original quote, source URL, fetch date, related notes and full markdown content.",
+      inputSchema: {
+        id: z
+          .string()
+          .min(1)
+          .describe("Evidence slug or id, e.g. fact-06, 事实-06 or channel-04."),
+      },
+      annotations: { readOnlyHint: true },
+    },
+    async ({ id }) => jsonResult(getEvidence(id)),
+  );
+
+  server.registerTool(
     "get_sample",
     {
       title: "Get the rejected sample",
@@ -153,7 +192,7 @@ export function createServer() {
     {
       title: "Calculate unit economics",
       description:
-        "Calculate one-off unit economics for a single product idea: revenue, platform and payment fees, per-order costs, net profit, margin and the maximum ad spend per order excluding ads.",
+        "Calculate one-off unit economics for a single product idea: revenue, platform and payment fees, per-order costs, net profit, margin, maximum ad spend per order excluding ads, and break-even price.",
       inputSchema: {
         price: z.number().min(0).describe("Selling price per order."),
         currency: z
@@ -270,6 +309,36 @@ export function createServer() {
       async (uri) => jsonResource(uri, getMcpPricing(lang)),
     );
   }
+
+  server.registerResource(
+    "evidence",
+    "startup-scout://evidence",
+    {
+      title: "Public evidence index",
+      description: "List of public evidence records with source URLs and dates.",
+      mimeType: "application/json",
+    },
+    async (uri) => jsonResource(uri, { evidence: listEvidence() }),
+  );
+
+  server.registerResource(
+    "evidence-item",
+    new ResourceTemplate("startup-scout://evidence/{id}", {
+      list: undefined,
+      complete: {
+        id: (value) =>
+          listEvidence()
+            .map((item) => item.slug)
+            .filter((slug) => slug.startsWith(value)),
+      },
+    }),
+    {
+      title: "Public evidence record",
+      description: "Read one public evidence record via startup-scout://evidence/{id}.",
+      mimeType: "application/json",
+    },
+    async (uri, { id }) => jsonResource(uri, getEvidence(String(id))),
+  );
 
   server.registerResource(
     "page",

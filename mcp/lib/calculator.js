@@ -42,6 +42,9 @@ export function calculateUnitEconomics(input) {
     fixedCostsPerOrder;
 
   const verdict = net > 0 ? "positive" : net === 0 ? "break_even" : "negative";
+  const feeRate = (platformFeePct + paymentFeePct) / 100;
+  const breakEvenPrice =
+    feeRate >= 1 ? null : (fixedCostsPerOrder + ads) / (1 - feeRate);
 
   return {
     currency: input.currency ?? "CNY",
@@ -70,12 +73,15 @@ export function calculateUnitEconomics(input) {
     netPerOrder: round2(netPerOrder),
     marginPct: round2(marginPct),
     maxAdSpendPerOrder: round2(maxAdSpendPerOrder),
+    breakEvenPrice: breakEvenPrice === null ? null : round2(breakEvenPrice),
     verdict,
     summary: `单笔结余 ${round2(netPerOrder)} ${
       input.currency ?? "CNY"
     }；结余率 ${round2(marginPct)}%；不含广告的可承受广告上限 ${round2(
       maxAdSpendPerOrder,
-    )} ${input.currency ?? "CNY"}。`,
+    )} ${input.currency ?? "CNY"}；盈亏平衡售价 ${
+      breakEvenPrice === null ? "不可计算" : round2(breakEvenPrice)
+    } ${input.currency ?? "CNY"}。`,
   };
 }
 

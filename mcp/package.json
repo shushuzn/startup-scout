@@ -1,6 +1,6 @@
 {
   "name": "@startup-scout/mcp",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "Local stdio MCP server exposing 成算 Reckoned / startup-scout public pages, pricing, method, sample, search and unit-economics calculators.",
   "type": "module",

@@ -6,6 +6,7 @@ import { getPricing } from "../lib/pricing.js";
 import { getMethod } from "../lib/method.js";
 import { getSample } from "../lib/sample.js";
 import { getMcpPricing } from "../lib/mcp-pricing.js";
+import { getEvidence, listEvidence } from "../lib/evidence.js";
 import {
   FIVE_QUESTIONS,
   calculateUnitEconomics,
@@ -98,6 +99,32 @@ test("parses MCP pricing: monthly and usage models, currently free", () => {
   assert.throws(() => getMcpPricing("fr"), /Unsupported language/);
 });
 
+test("lists and reads public evidence records", () => {
+  const all = listEvidence();
+  assert.equal(all.length, 5);
+  assert.ok(all.some((item) => item.slug === "fact-06"));
+  assert.ok(all.some((item) => item.slug === "channel-04"));
+
+  const fact = getEvidence("fact-06");
+  assert.equal(fact.id, "事实-06");
+  assert.equal(fact.kind, "fact");
+  assert.equal(fact.fetched, "2026-12-14");
+  assert.match(fact.quote, /6\.97/);
+  assert.match(fact.url, /sellercentral\.amazon\.com/);
+  assert.ok(fact.content.length > 50);
+
+  const channel = getEvidence("通路-04");
+  assert.equal(channel.slug, "channel-04");
+  assert.equal(channel.payout_verified, "yes");
+
+  assert.ok(listEvidence({ query: "床底" }).length >= 2);
+  assert.deepEqual(
+    listEvidence({ kind: "channel" }).map((item) => item.slug),
+    ["channel-04"],
+  );
+  assert.throws(() => getEvidence("nope"), /Unknown evidence/);
+});
+
 test("parses the rejected sample", () => {
   const sample = getSample("zh");
   assert.match(sample.verdict, /否决/);
@@ -122,6 +149,7 @@ test("calculates unit economics", () => {
   assert.equal(result.net, 82.05);
   assert.equal(result.verdict, "positive");
   assert.ok(result.maxAdSpendPerOrder > 0);
+  assert.equal(result.breakEvenPrice, 189.14);
   assert.throws(() => calculateUnitEconomics({ price: -1 }), /price/);
 });
 
