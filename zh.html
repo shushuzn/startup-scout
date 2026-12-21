@@ -43,20 +43,20 @@
     </div>
       <aside class="ticket" aria-label="否决样本">
         <div class="th"><span class="tk">否决样本 · 亚马逊床底收纳箱</span><span class="tpill">否决</span></div>
-        <div class="tr"><span>售价（两件套）</span><span class="tv">$39.99</span></div>
-        <div class="tr"><span>平台佣金 15%</span><span class="tv neg">−43 元</span></div>
-        <div class="tr"><span>进货两件</span><span class="tv neg">−59~83 元</span></div>
+        <div class="tr"><span>售价（两件套）</span><span class="tv">$39.95</span></div>
+        <div class="tr"><span>平台佣金 15%</span><span class="tv neg">−40.2 元</span></div>
+        <div class="tr"><span>进货两件</span><span class="tv neg">−75~120 元</span></div>
         <div class="tr"><span>海运包税到仓</span><span class="tv neg">−53~63 元</span></div>
-        <div class="tr"><span>平台代发</span><span class="tv neg">−64~67 元</span></div>
+        <div class="tr"><span>平台代发</span><span class="tv neg">−48~52 元</span></div>
         <div class="tr"><span>仓储与退货</span><span class="tv neg">−9 元</span></div>
-        <div class="tr"><span>广告（下限估算）</span><span class="tv neg">−35~45 元</span></div>
-        <div class="tot"><span>结余</span><span class="tv neg">−17 ~ +25 元</span></div>
+        <div class="tr"><span>广告</span><span class="tv neg">−120~300 元</span></div>
+        <div class="tot"><span>结余</span><span class="tv neg">−316.1 ~ −77.1 元</span></div>
 
       </aside>
     </div>
     <div class="proof">
       <div><div class="n">15%</div><div class="l">该项比例为亚马逊平台对相应类目收取的佣金费率，数据摘自平台于 2026 年公布的官方费率表。</div></div>
-      <div><div class="n">117–130 元</div><div class="l">运费与平台代发费用相加后合计为 117–130 元，明显高于两件货品 59–83 元的进货成本。</div></div>
+      <div><div class="n">101–115 元</div><div class="l">运费与平台代发费用相加后合计为 101–115 元，已接近或超过两件货品 75–120 元的进货成本。</div></div>
       <div><div class="n">否决一个方向</div><div class="l">当测算结果不足以支持投入时，简报会逐项说明具体原因，并给出不建议进入的明确结论。</div></div>
     </div>
   </div>
@@ -154,20 +154,22 @@
         <div class="console-body">
           <pre class="mcp-panel is-active" data-mcp-panel="calc"><span class="c-dim">// calculate_unit_economics</span>
 {
-  "price": 288,
+  "price": 268.1,
   "platformFeePct": 15,
-  "paymentFeePct": 2,
-  "cogs": 39.99,
-  "freight": 117,
-  "ads": 35
+  "paymentFeePct": 0,
+  "cogs": 75,
+  "freight": 53,
+  "fulfillment": 48,
+  "storage": 9,
+  "ads": 120
 }
 
 <span class="c-dim">→</span> {
-  "netPerOrder": 47.05,
-  "marginPct": 16.34,
-  "maxAdSpendPerOrder": 82.05,
-  "breakEvenPrice": 231.31,
-  "verdict": "positive"
+  "netPerOrder": -77.11,
+  "marginPct": -28.76,
+  "maxAdSpendPerOrder": 42.89,
+  "breakEvenPrice": 358.82,
+  "verdict": "negative"
 }</pre>
           <pre class="mcp-panel" data-mcp-panel="compare"><span class="c-dim">// compare_scenarios</span>
 base:     { "price": 100, "platformFeePct": 10, "cogs": 30, "freight": 20 }
@@ -182,10 +184,10 @@ priceChanges: [-0.1, 0, 0.1]
 adChanges:    [0, 0.5]
 
 <span class="c-dim">→</span> 单笔结余网格（CNY）
-售价 -10%   23.15    5.65
-售价   0%   47.05   29.55
-售价 +10%   70.95   53.45
-best 70.95 · worst 5.65</pre>
+售价 -10%   -99.90  -159.90
+售价   0%   -77.11  -137.11
+售价 +10%   -54.33  -114.33
+best -54.33 · worst -159.90</pre>
           <pre class="mcp-panel" data-mcp-panel="evidence"><span class="c-dim">// list_evidence</span>
 { "query": "床底" }
 
